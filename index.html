@@ -1,319 +1,3035 @@
+
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Puente Enterprise provides personal concierge, business support, property assistance and customised travel planning services in Antigua and Barbuda.">
-  <title>Concierge and Business Support in Antigua | Puente Enterprise</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --navy:#163a5f;
-      --navy-dark:#0d2944;
-      --blue:#2b6f9f;
-      --gold:#d6a84b;
-      --gold-light:#ecd49a;
-      --sand:#f7f3eb;
-      --cream:#fcfaf6;
-      --charcoal:#25313c;
-      --muted:#667582;
-      --white:#ffffff;
-      --shadow:0 18px 45px rgba(22,58,95,.12);
-      --radius:22px;
-    }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;font-family:Inter,Arial,sans-serif;color:var(--charcoal);background:var(--white);line-height:1.7}
-    img{display:block;max-width:100%}
-    a{color:inherit;text-decoration:none}
-    button{font:inherit}
-    .container{width:min(1160px,calc(100% - 40px));margin:auto}
-    .section{padding:96px 0}
-    .eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--blue);font-size:.82rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase}
-    .eyebrow:before{content:"";width:34px;height:2px;background:var(--gold)}
-    h1,h2,h3{font-family:Fraunces,Georgia,serif;color:var(--navy-dark);line-height:1.08;margin:0}
-    h1{font-size:clamp(2.65rem,6vw,5.25rem);letter-spacing:-.035em}
-    h2{font-size:clamp(2.15rem,4vw,3.55rem);letter-spacing:-.025em}
-    h3{font-size:1.45rem}
-    p{margin:0;color:var(--muted)}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:13px 24px;border:1px solid transparent;border-radius:999px;font-weight:700;transition:.25s ease;cursor:pointer}
-    .btn-primary{background:var(--gold);color:var(--navy-dark);box-shadow:0 10px 25px rgba(214,168,75,.3)}
-    .btn-primary:hover{transform:translateY(-2px);background:#e2b95f}
-    .btn-secondary{border-color:rgba(255,255,255,.55);color:var(--white);background:rgba(255,255,255,.08);backdrop-filter:blur(8px)}
-    .btn-secondary:hover{background:var(--white);color:var(--navy-dark)}
-    .btn-outline{border-color:var(--navy);color:var(--navy);background:transparent}
-    .btn-outline:hover{background:var(--navy);color:var(--white)}
+<!--[if IE 7 ]>
+<html class="ie7"> <![endif]-->
+<!--[if IE 8 ]>
+<html class="ie8"> <![endif]-->
+	<html lang="en-US" prefix="og: https://ogp.me/ns#">
 
-    .topbar{background:var(--navy-dark);color:rgba(255,255,255,.78);font-size:.85rem;padding:8px 0}
-    .topbar .container{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-    .topbar a:hover{color:var(--gold-light)}
-    header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(22,58,95,.08)}
-    .nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:30px}
-    .brand{display:flex;align-items:center;gap:13px;font-family:Fraunces,serif;font-size:1.25rem;font-weight:600;color:var(--navy-dark)}
-    .brand img{width:52px;height:52px;object-fit:contain;border-radius:50%}
-    .nav-links{display:flex;align-items:center;gap:25px;font-size:.94rem;font-weight:600;color:#384858}
-    .nav-links a{position:relative}
-    .nav-links a:after{content:"";position:absolute;left:0;right:100%;bottom:-7px;height:2px;background:var(--gold);transition:.25s}
-    .nav-links a:hover:after{right:0}
-    .menu-btn{display:none;border:0;background:none;color:var(--navy);font-size:1.6rem}
+	<head>
+		<meta charset="UTF-8">
+		<!-- Mobile Meta -->
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta http-equiv="Content-Type" content="text/html;charset=utf-8">
+		<meta HTTP-EQUIV="CACHE-CONTROL" CONTENT="NO-CACHE" />
+				
+<!-- SEO Repair Kit 2.1.9 - seorepairkit.com -->
 
-    .hero{position:relative;min-height:760px;display:grid;align-items:center;overflow:hidden;background:
-      linear-gradient(90deg,rgba(9,35,58,.94) 0%,rgba(13,41,68,.84) 47%,rgba(13,41,68,.27) 78%),
-      url('https://images.pexels.com/photos/5378707/pexels-photo-5378707.jpeg?auto=compress&cs=tinysrgb&w=1800') center/cover no-repeat}
-    .hero:after{content:"";position:absolute;inset:auto -80px -180px auto;width:430px;height:430px;border:1px solid rgba(255,255,255,.18);border-radius:50%}
-    .hero-content{position:relative;z-index:2;max-width:760px;color:var(--white);padding:96px 0}
-    .hero h1{color:var(--white);max-width:740px}
-    .hero .lead{font-size:1.16rem;max-width:650px;color:rgba(255,255,255,.82);margin:28px 0 34px}
-    .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
-    .hero-features{display:flex;gap:28px;flex-wrap:wrap;margin-top:52px;color:rgba(255,255,255,.86);font-size:.92rem}
-    .hero-features span{display:flex;align-items:center;gap:9px}
-    .check{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(214,168,75,.18);color:var(--gold-light)}
+<meta name="generator" content="SEO Repair Kit 2.1.9" />
+<meta name="title" content="Home - Check The Menus" />
+<meta name="description" content="Menus  DISCOVER MENUS A Variety of Food Places Discover Check The Menus, the go-to platform for digital menu hosting that helps restaurants and food businesses reach customers worldwide. With an easy-to-use setup, Check The Menus lets you showcase your menu online, offering diners a streamlined, engaging experience. Perfect for boosting visibility and making it simple for customers to explore your offerings anytime, anywhere!" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<!-- /SEO Repair Kit -->
 
-    .services{background:var(--cream)}
-    .section-head{display:flex;justify-content:space-between;gap:40px;align-items:end;margin-bottom:48px}
-    .section-head p{max-width:530px}
-    .service-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
-    .service-card{background:var(--white);padding:32px 27px;border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid rgba(22,58,95,.06);transition:.25s}
-    .service-card:hover{transform:translateY(-8px)}
-    .icon{width:58px;height:58px;display:grid;place-items:center;border-radius:17px;background:var(--sand);color:var(--gold);font-size:1.55rem;margin-bottom:24px}
-    .service-card p{margin:13px 0 20px;font-size:.95rem}
-    .text-link{color:var(--blue);font-weight:700;font-size:.92rem}
 
-    .about-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:70px;align-items:center}
-    .image-stack{position:relative;padding:0 50px 50px 0}
-    .image-stack .main-img{width:100%;height:570px;object-fit:cover;border-radius:28px;box-shadow:var(--shadow)}
-    .image-stack .small-img{position:absolute;right:0;bottom:0;width:44%;height:230px;object-fit:cover;border:8px solid var(--white);border-radius:24px;box-shadow:var(--shadow)}
-    .experience-badge{position:absolute;left:-24px;bottom:42px;background:var(--navy);color:var(--white);padding:22px;border-radius:18px;box-shadow:var(--shadow);width:155px;text-align:center}
-    .experience-badge strong{display:block;font-family:Fraunces,serif;font-size:2rem;color:var(--gold-light)}
-    .about-copy>p{margin:25px 0}
-    .benefit-list{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:28px 0 34px}
-    .benefit-list span{display:flex;gap:10px;align-items:flex-start;color:#40505e;font-weight:600;font-size:.94rem}
+<!-- Search Engine Optimization by Rank Math - https://rankmath.com/ -->
+<title>Home - Check The Menus</title>
+<meta name="description" content="Discover Check The Menus, the go-to platform for digital menu hosting that helps restaurants and food businesses reach customers worldwide. With an"/>
+<meta name="robots" content="index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large"/>
+<link rel="canonical" href="https://checkthemenus.com/" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Check The Menus - Digital Menu Hosting for Restaurants" />
+<meta property="og:description" content="Discover Check The Menus, the go-to platform for digital menu hosting that helps restaurants and food businesses reach customers worldwide. With an" />
+<meta property="og:url" content="https://checkthemenus.com/" />
+<meta property="og:site_name" content="Check The Menus" />
+<meta property="og:updated_time" content="2025-10-29T08:47:09-04:00" />
+<meta property="og:image" content="https://checkthemenus.com/wp-content/uploads/2024/10/Check-The-Menus-Logo--1024x455.png" />
+<meta property="og:image:secure_url" content="https://checkthemenus.com/wp-content/uploads/2024/10/Check-The-Menus-Logo--1024x455.png" />
+<meta property="og:image:width" content="900" />
+<meta property="og:image:height" content="400" />
+<meta property="og:image:alt" content="Menu Hosting" />
+<meta property="og:image:type" content="image/png" />
+<meta property="article:published_time" content="2020-01-01T15:09:56-04:00" />
+<meta property="article:modified_time" content="2025-10-29T08:47:09-04:00" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Check The Menus - Digital Menu Hosting for Restaurants" />
+<meta name="twitter:description" content="Discover Check The Menus, the go-to platform for digital menu hosting that helps restaurants and food businesses reach customers worldwide. With an" />
+<meta name="twitter:image" content="https://checkthemenus.com/wp-content/uploads/2024/10/Check-The-Menus-Logo--1024x455.png" />
+<meta name="twitter:label1" content="Written by" />
+<meta name="twitter:data1" content="admin" />
+<meta name="twitter:label2" content="Time to read" />
+<meta name="twitter:data2" content="Less than a minute" />
+<script type="application/ld+json" class="rank-math-schema">{"@context":"https://schema.org","@graph":[{"@type":["Restaurant","Organization"],"@id":"https://checkthemenus.com/#organization","name":"Check The Menus","url":"https://checkthemenus.com","logo":{"@type":"ImageObject","@id":"https://checkthemenus.com/#logo","url":"https://checkthemenus.com/wp-content/uploads/2024/10/Check-The-Menus-Logo-Icon-1-1.png","contentUrl":"https://checkthemenus.com/wp-content/uploads/2024/10/Check-The-Menus-Logo-Icon-1-1.png","caption":"Check The Menus","inLanguage":"en-US","width":"476","height":"288"},"openingHours":["Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday 09:00-17:00"],"image":{"@id":"https://checkthemenus.com/#logo"}},{"@type":"WebSite","@id":"https://checkthemenus.com/#website","url":"https://checkthemenus.com","name":"Check The Menus","publisher":{"@id":"https://checkthemenus.com/#organization"},"inLanguage":"en-US","potentialAction":{"@type":"SearchAction","target":"https://checkthemenus.com/?s={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"ImageObject","@id":"https://checkthemenus.com/wp-content/uploads/2024/10/Check-The-Menus-Logo-.png","url":"https://checkthemenus.com/wp-content/uploads/2024/10/Check-The-Menus-Logo-.png","width":"2715","height":"1207","inLanguage":"en-US"},{"@type":"WebPage","@id":"https://checkthemenus.com/#webpage","url":"https://checkthemenus.com/","name":"Check The Menus - Digital Menu Hosting for Restaurants","datePublished":"2020-01-01T15:09:56-04:00","dateModified":"2025-10-29T08:47:09-04:00","about":{"@id":"https://checkthemenus.com/#organization"},"isPartOf":{"@id":"https://checkthemenus.com/#website"},"primaryImageOfPage":{"@id":"https://checkthemenus.com/wp-content/uploads/2024/10/Check-The-Menus-Logo-.png"},"inLanguage":"en-US"},{"@type":"Person","@id":"https://checkthemenus.com/author/admin/","name":"admin","url":"https://checkthemenus.com/author/admin/","image":{"@type":"ImageObject","@id":"https://secure.gravatar.com/avatar/b6836666a81ad1b509c7bea6760691525d89b7b5af1e023b9b0c8725eb8a9286?s=96&amp;d=mm&amp;r=g","url":"https://secure.gravatar.com/avatar/b6836666a81ad1b509c7bea6760691525d89b7b5af1e023b9b0c8725eb8a9286?s=96&amp;d=mm&amp;r=g","caption":"admin","inLanguage":"en-US"},"sameAs":["http://checkthemenus.com"],"worksFor":{"@id":"https://checkthemenus.com/#organization"}},{"@type":"Article","headline":"Check The Menus - Digital Menu Hosting for Restaurants","keywords":"Menu Hosting,digital menu hosting,online menu for restaurants","datePublished":"2020-01-01T15:09:56-04:00","dateModified":"2025-10-29T08:47:09-04:00","author":{"@id":"https://checkthemenus.com/author/admin/","name":"admin"},"publisher":{"@id":"https://checkthemenus.com/#organization"},"description":"Discover Check The Menus, the go-to platform for digital menu hosting that helps restaurants and food businesses reach customers worldwide. With an","name":"Check The Menus - Digital Menu Hosting for Restaurants","@id":"https://checkthemenus.com/#richSnippet","isPartOf":{"@id":"https://checkthemenus.com/#webpage"},"image":{"@id":"https://checkthemenus.com/wp-content/uploads/2024/10/Check-The-Menus-Logo-.png"},"inLanguage":"en-US","mainEntityOfPage":{"@id":"https://checkthemenus.com/#webpage"}}]}</script>
+<!-- /Rank Math WordPress SEO plugin -->
 
-    .why{background:var(--navy);color:var(--white);position:relative;overflow:hidden}
-    .why:before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;border:1px solid rgba(255,255,255,.08);right:-180px;top:-250px}
-    .why h2,.why h3{color:var(--white)}
-    .why .section-head p{color:rgba(255,255,255,.68)}
-    .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;position:relative}
-    .why-card{padding:28px;border-radius:20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1)}
-    .why-card .number{font-family:Fraunces,serif;font-size:1.1rem;color:var(--gold-light);margin-bottom:35px}
-    .why-card p{color:rgba(255,255,255,.67);margin-top:12px;font-size:.94rem}
+<link rel='dns-prefetch' href='//maps.googleapis.com' />
+<link rel='dns-prefetch' href='//html5shim.googlecode.com' />
+<link rel='dns-prefetch' href='//fonts.googleapis.com' />
+<link rel='preconnect' href='https://fonts.gstatic.com' crossorigin />
+<link rel="alternate" type="application/rss+xml" title="Check The Menus &raquo; Feed" href="https://checkthemenus.com/feed/" />
+<link rel="alternate" type="application/rss+xml" title="Check The Menus &raquo; Comments Feed" href="https://checkthemenus.com/comments/feed/" />
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://checkthemenus.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fcheckthemenus.com%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://checkthemenus.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fcheckthemenus.com%2F&#038;format=xml" />
+		<!-- This site uses the Google Analytics by MonsterInsights plugin v11.1.2 - Using Analytics tracking - https://www.monsterinsights.com/ -->
+							<script src="//www.googletagmanager.com/gtag/js?id=G-LSTK92PYG4"  data-cfasync="false" data-wpfc-render="false" type="text/javascript" async></script>
+			<script data-cfasync="false" data-wpfc-render="false" type="text/javascript">
+				var mi_version = '11.1.2';
+				var mi_track_user = true;
+				var mi_no_track_reason = '';
+								var MonsterInsightsDefaultLocations = {"page_location":"https:\/\/checkthemenus.com\/"};
+								if ( typeof MonsterInsightsPrivacyGuardFilter === 'function' ) {
+					var MonsterInsightsLocations = (typeof MonsterInsightsExcludeQuery === 'object') ? MonsterInsightsPrivacyGuardFilter( MonsterInsightsExcludeQuery ) : MonsterInsightsPrivacyGuardFilter( MonsterInsightsDefaultLocations );
+				} else {
+					var MonsterInsightsLocations = (typeof MonsterInsightsExcludeQuery === 'object') ? MonsterInsightsExcludeQuery : MonsterInsightsDefaultLocations;
+				}
 
-    .process-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:48px}
-    .step{position:relative;padding:34px 28px 30px;border-top:1px solid #d9e0e5}
-    .step-number{position:absolute;top:-24px;left:28px;width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:var(--gold);color:var(--navy-dark);font-weight:800;border:7px solid var(--white)}
-    .step h3{margin:16px 0 12px}
+								var disableStrs = [
+										'ga-disable-G-LSTK92PYG4',
+									];
 
-    .travel{background:var(--sand)}
-    .travel-panel{display:grid;grid-template-columns:1fr 1fr;min-height:590px;border-radius:30px;overflow:hidden;background:var(--white);box-shadow:var(--shadow)}
-    .travel-image{background:url('https://images.pexels.com/photos/1450353/pexels-photo-1450353.jpeg?auto=compress&cs=tinysrgb&w=1600') center/cover no-repeat;min-height:480px}
-    .travel-copy{padding:70px;display:flex;flex-direction:column;justify-content:center}
-    .travel-copy p{margin:24px 0 30px}
-    .mini-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:32px}
-    .mini-stat{padding:16px;background:var(--cream);border-radius:14px;text-align:center}
-    .mini-stat strong{display:block;color:var(--navy);font-size:1.2rem}
-    .mini-stat span{font-size:.76rem;color:var(--muted)}
+				/* Function to detect opted out users */
+				function __gtagTrackerIsOptedOut() {
+					for (var index = 0; index < disableStrs.length; index++) {
+						if (document.cookie.indexOf(disableStrs[index] + '=true') > -1) {
+							return true;
+						}
+					}
 
-    .testimonials{background:var(--cream)}
-    .quote-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:46px}
-    .quote{background:var(--white);padding:32px;border-radius:22px;box-shadow:0 12px 32px rgba(22,58,95,.08)}
-    .stars{color:var(--gold);letter-spacing:3px;margin-bottom:16px}
-    .quote blockquote{margin:0;color:#52616e;font-size:.98rem}
-    .client{display:flex;align-items:center;gap:13px;margin-top:24px}
-    .avatar{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:var(--white);font-weight:700}
-    .client strong{display:block;color:var(--navy-dark)}
-    .client span{font-size:.8rem;color:var(--muted)}
+					return false;
+				}
 
-    .cta{padding:92px 0;background:linear-gradient(110deg,rgba(13,41,68,.97),rgba(22,58,95,.89)),url('https://images.pexels.com/photos/7821343/pexels-photo-7821343.jpeg?auto=compress&cs=tinysrgb&w=1600') center/cover no-repeat;text-align:center}
-    .cta h2{color:var(--white);max-width:760px;margin:auto}
-    .cta p{color:rgba(255,255,255,.75);max-width:650px;margin:22px auto 30px}
+				/* Disable tracking if the opt-out cookie exists. */
+				if (__gtagTrackerIsOptedOut()) {
+					for (var index = 0; index < disableStrs.length; index++) {
+						window[disableStrs[index]] = true;
+					}
+				}
 
-    footer{background:#091f33;color:rgba(255,255,255,.7);padding:72px 0 24px}
-    .footer-grid{display:grid;grid-template-columns:1.4fr .8fr .8fr 1fr;gap:44px}
-    .footer-brand p{margin-top:18px;max-width:360px;color:rgba(255,255,255,.58)}
-    footer h4{color:var(--white);margin:0 0 18px;font-size:1rem}
-    footer ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-    footer a:hover{color:var(--gold-light)}
-    .socials{display:flex;gap:10px;margin-top:22px}
-    .socials a{width:39px;height:39px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.16)}
-    .footer-bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:50px;padding-top:22px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.82rem}
+				/* Opt-out function */
+				function __gtagTrackerOptout() {
+					for (var index = 0; index < disableStrs.length; index++) {
+						document.cookie = disableStrs[index] + '=true; expires=Thu, 31 Dec 2099 23:59:59 UTC; path=/';
+						window[disableStrs[index]] = true;
+					}
+				}
 
-    @media(max-width:980px){
-      .nav-links{position:fixed;inset:82px 0 auto;background:var(--white);padding:26px 20px;display:none;flex-direction:column;box-shadow:var(--shadow)}
-      .nav-links.open{display:flex}.nav>.btn{display:none}.menu-btn{display:block}
-      .service-grid,.why-grid{grid-template-columns:repeat(2,1fr)}
-      .about-grid{grid-template-columns:1fr}.about-copy{order:-1}
-      .travel-panel{grid-template-columns:1fr}.quote-grid{grid-template-columns:1fr 1fr}
-      .footer-grid{grid-template-columns:1.3fr 1fr 1fr}
-    }
-    @media(max-width:700px){
-      .section{padding:72px 0}.topbar .container{justify-content:center;text-align:center}.topbar span:last-child{display:none}
-      .brand span{font-size:1.02rem}.hero{min-height:700px;background-position:62% center}.hero-content{padding:72px 0}
-      .section-head{display:block}.section-head p{margin-top:18px}
-      .service-grid,.why-grid,.process-grid,.quote-grid,.footer-grid{grid-template-columns:1fr}
-      .about-grid{gap:45px}.image-stack{padding-right:25px}.image-stack .main-img{height:430px}.image-stack .small-img{height:170px}
-      .experience-badge{left:10px;bottom:24px;width:130px;padding:14px}
-      .benefit-list{grid-template-columns:1fr}.travel-copy{padding:42px 28px}.mini-stats{grid-template-columns:1fr}
-      .hero-features{gap:14px;flex-direction:column}.footer-bottom{display:block}.footer-bottom span{display:block;margin-top:8px}
-    }
-  </style>
-</head>
-<body>
-  <div class="topbar">
+				if ('undefined' === typeof gaOptout) {
+					function gaOptout() {
+						__gtagTrackerOptout();
+					}
+				}
+								window.dataLayer = window.dataLayer || [];
+
+				window.MonsterInsightsDualTracker = {
+					helpers: {},
+					trackers: {},
+				};
+				if (mi_track_user) {
+					function __gtagDataLayer() {
+						dataLayer.push(arguments);
+					}
+
+					function __gtagTracker(type, name, parameters) {
+						if (!parameters) {
+							parameters = {};
+						}
+
+						if (parameters.send_to) {
+							__gtagDataLayer.apply(null, arguments);
+							return;
+						}
+
+						if (type === 'event') {
+														parameters.send_to = monsterinsights_frontend.v4_id;
+							var hookName = name;
+							if (typeof parameters['event_category'] !== 'undefined') {
+								hookName = parameters['event_category'] + ':' + name;
+							}
+
+							if (typeof MonsterInsightsDualTracker.trackers[hookName] !== 'undefined') {
+								MonsterInsightsDualTracker.trackers[hookName](parameters);
+							} else {
+								__gtagDataLayer('event', name, parameters);
+							}
+							
+						} else {
+							__gtagDataLayer.apply(null, arguments);
+						}
+					}
+
+					__gtagTracker('js', new Date());
+					__gtagTracker('set', {
+						'developer_id.dZGIzZG': true,
+											});
+					if ( MonsterInsightsLocations.page_location ) {
+						__gtagTracker('set', MonsterInsightsLocations);
+					}
+										__gtagTracker('config', 'G-LSTK92PYG4', {"forceSSL":"true","link_attribution":"true"} );
+										window.gtag = __gtagTracker;										(function () {
+						/* https://developers.google.com/analytics/devguides/collection/analyticsjs/ */
+						/* ga and __gaTracker compatibility shim. */
+						var noopfn = function () {
+							return null;
+						};
+						var newtracker = function () {
+							return new Tracker();
+						};
+						var Tracker = function () {
+							return null;
+						};
+						var p = Tracker.prototype;
+						p.get = noopfn;
+						p.set = noopfn;
+						p.send = function () {
+							var args = Array.prototype.slice.call(arguments);
+							args.unshift('send');
+							__gaTracker.apply(null, args);
+						};
+						var __gaTracker = function () {
+							var len = arguments.length;
+							if (len === 0) {
+								return;
+							}
+							var f = arguments[len - 1];
+							if (typeof f !== 'object' || f === null || typeof f.hitCallback !== 'function') {
+								if ('send' === arguments[0]) {
+									var hitConverted, hitObject = false, action;
+									if ('event' === arguments[1]) {
+										if ('undefined' !== typeof arguments[3]) {
+											hitObject = {
+												'eventAction': arguments[3],
+												'eventCategory': arguments[2],
+												'eventLabel': arguments[4],
+												'value': arguments[5] ? arguments[5] : 1,
+											}
+										}
+									}
+									if ('pageview' === arguments[1]) {
+										if ('undefined' !== typeof arguments[2]) {
+											hitObject = {
+												'eventAction': 'page_view',
+												'page_path': arguments[2],
+											}
+										}
+									}
+									if (typeof arguments[2] === 'object') {
+										hitObject = arguments[2];
+									}
+									if (typeof arguments[5] === 'object') {
+										Object.assign(hitObject, arguments[5]);
+									}
+									if ('undefined' !== typeof arguments[1].hitType) {
+										hitObject = arguments[1];
+										if ('pageview' === hitObject.hitType) {
+											hitObject.eventAction = 'page_view';
+										}
+									}
+									if (hitObject) {
+										action = 'timing' === arguments[1].hitType ? 'timing_complete' : hitObject.eventAction;
+										hitConverted = mapArgs(hitObject);
+										__gtagTracker('event', action, hitConverted);
+									}
+								}
+								return;
+							}
+
+							function mapArgs(args) {
+								var arg, hit = {};
+								var gaMap = {
+									'eventCategory': 'event_category',
+									'eventAction': 'event_action',
+									'eventLabel': 'event_label',
+									'eventValue': 'event_value',
+									'nonInteraction': 'non_interaction',
+									'timingCategory': 'event_category',
+									'timingVar': 'name',
+									'timingValue': 'value',
+									'timingLabel': 'event_label',
+									'page': 'page_path',
+									'location': 'page_location',
+									'title': 'page_title',
+									'referrer' : 'page_referrer',
+								};
+								for (arg in args) {
+																		if (!(!args.hasOwnProperty(arg) || !gaMap.hasOwnProperty(arg))) {
+										hit[gaMap[arg]] = args[arg];
+									} else {
+										hit[arg] = args[arg];
+									}
+								}
+								return hit;
+							}
+
+							try {
+								f.hitCallback();
+							} catch (ex) {
+							}
+						};
+						__gaTracker.create = newtracker;
+						__gaTracker.getByName = newtracker;
+						__gaTracker.getAll = function () {
+							return [];
+						};
+						__gaTracker.remove = noopfn;
+						__gaTracker.loaded = true;
+						window['__gaTracker'] = __gaTracker;
+					})();
+									} else {
+										console.log("");
+					(function () {
+						function __gtagTracker() {
+							return null;
+						}
+
+						window['__gtagTracker'] = __gtagTracker;
+						window['gtag'] = __gtagTracker;
+					})();
+									}
+			</script>
+							<!-- / Google Analytics by MonsterInsights -->
+		<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id="wp-emoji-styles-inline-css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+/*# sourceURL=wp-emoji-styles-inline-css */
+</style>
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+:root :where(.wp-block-icon svg){width: 24px;}
+:where(.wp-block-post-template.is-layout-flex){gap: 1.25em;}:where(.wp-block-post-template.is-layout-grid){gap: 1.25em;}
+:where(.wp-block-term-template.is-layout-flex){gap: 1.25em;}:where(.wp-block-term-template.is-layout-grid){gap: 1.25em;}
+:where(.wp-block-columns.is-layout-flex){gap: 2em;}:where(.wp-block-columns.is-layout-grid){gap: 2em;}
+:root :where(.wp-block-pullquote){font-size: 1.5em;line-height: 1.6;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+<link rel='stylesheet' id='cwp-alert-ui-css' href='https://checkthemenus.com/wp-content/plugins/cubewp-framework/cube/assets/frontend/css/cubewp-alerts.css?ver=1.1.31' media='all' />
+<link rel='stylesheet' id='cwp-post-cards-css' href='https://checkthemenus.com/wp-content/uploads/cubewp-post-cards/cubewp-post-cards.css?ver=1.1.31' media='all' />
+<link rel='stylesheet' id='cwp-styles-css' href='https://checkthemenus.com/wp-content/plugins/cubewp-framework/cube/assets/frontend/css/cubewp-styles.css?ver=1.1.31' media='all' />
+<link rel='stylesheet' id='loop-style-css' href='https://checkthemenus.com/wp-content/plugins/cubewp-framework/cube/assets/frontend/css/loop.css?ver=1.1.31' media='all' />
+<link rel='stylesheet' id='bookly-ladda.min.css-css' href='https://checkthemenus.com/wp-content/plugins/bookly-responsive-appointment-booking-tool/frontend/resources/css/ladda.min.css?ver=25.7' media='all' />
+<link rel='stylesheet' id='bookly-tailwind.css-css' href='https://checkthemenus.com/wp-content/plugins/bookly-responsive-appointment-booking-tool/backend/resources/tailwind/tailwind.css?ver=25.7' media='all' />
+<link rel='stylesheet' id='bookly-modern-booking-form-calendar.css-css' href='https://checkthemenus.com/wp-content/plugins/bookly-responsive-appointment-booking-tool/frontend/resources/css/modern-booking-form-calendar.css?ver=25.7' media='all' />
+<link rel='stylesheet' id='bookly-bootstrap-icons.min.css-css' href='https://checkthemenus.com/wp-content/plugins/bookly-responsive-appointment-booking-tool/frontend/resources/css/bootstrap-icons.min.css?ver=25.7' media='all' />
+<link rel='stylesheet' id='bookly-intlTelInput.css-css' href='https://checkthemenus.com/wp-content/plugins/bookly-responsive-appointment-booking-tool/frontend/resources/css/intlTelInput.css?ver=25.7' media='all' />
+<link rel='stylesheet' id='bookly-bookly-main.css-css' href='https://checkthemenus.com/wp-content/plugins/bookly-responsive-appointment-booking-tool/frontend/resources/css/bookly-main.css?ver=25.7' media='all' />
+<link rel='stylesheet' id='seo-repair-kit-css' href='https://checkthemenus.com/wp-content/plugins/seo-repair-kit/public/css/seo-repair-kit-public.css?ver=2.1.9' media='all' />
+<link rel='stylesheet' id='bootstrap-css' href='https://checkthemenus.com/wp-content/themes/listingpro/assets/lib/bootstrap/css/bootstrap.min.css?ver=7.0.4' media='all' />
+<link rel='stylesheet' id='Magnific-Popup-css' href='https://checkthemenus.com/wp-content/themes/listingpro/assets/lib/Magnific-Popup-master/magnific-popup.css?ver=7.0.4' media='all' />
+<link rel='stylesheet' id='popup-component-css' href='https://checkthemenus.com/wp-content/themes/listingpro/assets/lib/popup/css/component.css?ver=7.0.4' media='all' />
+<link rel='stylesheet' id='Font-awesome-css' href='https://checkthemenus.com/wp-content/themes/listingpro/assets/lib/font-awesome/css/font-awesome.min.css?ver=7.0.4' media='all' />
+<link rel='stylesheet' id='Mmenu-css' href='https://checkthemenus.com/wp-content/themes/listingpro/assets/lib/jquerym.menu/css/jquery.mmenu.all.css?ver=7.0.4' media='all' />
+<link rel='stylesheet' id='MapBox-css' href='https://checkthemenus.com/wp-content/themes/listingpro/assets/css/mapbox.css?ver=7.0.4' media='all' />
+<link rel='stylesheet' id='Chosen-css' href='https://checkthemenus.com/wp-content/themes/listingpro/assets/lib/chosen/chosen.css?ver=7.0.4' media='all' />
+<link rel='stylesheet' id='bootstrap-datetimepicker-css-css' href='https://checkthemenus.com/wp-content/themes/listingpro/assets/css/bootstrap-datetimepicker.min.css?ver=7.0.4' media='all' />
+<link rel='stylesheet' id='Slick-css-css' href='https://checkthemenus.com/wp-content/themes/listingpro/assets/lib/slick/slick.css?ver=7.0.4' media='all' />
+<link rel='stylesheet' id='Slick-theme-css' href='https://checkthemenus.com/wp-content/themes/listingpro/assets/lib/slick/slick-theme.css?ver=7.0.4' media='all' />
+<link rel='stylesheet' id='css-prettyphoto-css' href='https://checkthemenus.com/wp-content/themes/listingpro/assets/css/prettyphoto.css?ver=7.0.4' media='all' />
+<link rel='stylesheet' id='icon8-css' href='https://checkthemenus.com/wp-content/themes/listingpro/assets/lib/icon8/styles.min.css?ver=7.0.4' media='all' />
+<link rel='stylesheet' id='Color-css' href='https://checkthemenus.com/wp-content/themes/listingpro/assets/css/colors.css?ver=7.0.4' media='all' />
+<link rel='stylesheet' id='custom-font-css' href='https://checkthemenus.com/wp-content/themes/listingpro/assets/css/font.css?ver=7.0.4' media='all' />
+<link rel='stylesheet' id='fontawesome-all-css' href='https://checkthemenus.com/wp-content/themes/listingpro/assets/lib/fontawesome/css/all.css?ver=7.0.4' media='all' />
+<link rel='stylesheet' id='Main-css' href='https://checkthemenus.com/wp-content/themes/listingpro/assets/css/main.css?ver=7.0.4' media='all' />
+<link rel='stylesheet' id='Responsive-css' href='https://checkthemenus.com/wp-content/themes/listingpro/assets/css/responsive.css?ver=7.0.4' media='all' />
+<link rel='stylesheet' id='select2-css' href='https://checkthemenus.com/wp-content/plugins/cubewp-framework/cube/assets/lib/select2/select2.min.css?ver=1.1.31' media='all' />
+<link rel='stylesheet' id='dynamiclocation-css' href='https://checkthemenus.com/wp-content/themes/listingpro/assets/css/city-autocomplete.css?ver=7.0.4' media='all' />
+<link rel='stylesheet' id='lp-body-overlay-css' href='https://checkthemenus.com/wp-content/themes/listingpro/assets/css/common.loading.css?ver=7.0.4' media='all' />
+<link rel='stylesheet' id='bootstrapslider-css' href='https://checkthemenus.com/wp-content/themes/listingpro/assets/lib/bootstrap/css/bootstrap-slider.css?ver=7.0.4' media='all' />
+<link rel='stylesheet' id='mourisjs-css' href='https://checkthemenus.com/wp-content/themes/listingpro/assets/css/morris.css?ver=7.0.4' media='all' />
+<link rel='stylesheet' id='listingpro-css' href='https://checkthemenus.com/wp-content/themes/listingpro/style.css?ver=7.0.4' media='all' />
+<link rel='stylesheet' id='font-rock-salt-css' href='https://fonts.googleapis.com/css?family=Rock+Salt&#038;ver=7.0.4' media='all' />
+<link rel='stylesheet' id='font-quicksand-css' href='https://fonts.googleapis.com/css?family=Quicksand&#038;ver=7.0.4' media='all' />
+<link rel='stylesheet' id='version2-countdown-css' href='https://checkthemenus.com/wp-content/themes/listingpro/assets/lib/countdown/flipclock.css?ver=7.0.4' media='all' />
+<link rel='stylesheet' id='version2-styles-css' href='https://checkthemenus.com/wp-content/themes/listingpro/assets/css/main-new.css?ver=7.0.4' media='all' />
+<link rel='stylesheet' id='version2-colors-css' href='https://checkthemenus.com/wp-content/themes/listingpro/assets/css/colors-new.css?ver=7.0.4' media='all' />
+<link rel='stylesheet' id='LP_dynamic_php_css-css' href='https://checkthemenus.com/wp-content/themes/listingpro/assets/css/dynamic-css.css?ver=7.0.4' media='all' />
+<link rel='stylesheet' id='elementor-frontend-css' href='https://checkthemenus.com/wp-content/plugins/elementor/assets/css/frontend.min.css?ver=4.2.2' media='all' />
+<link rel='stylesheet' id='elementor-post-9-css' href='https://checkthemenus.com/wp-content/uploads/elementor/css/post-9.css?ver=1787083328' media='all' />
+<link rel='stylesheet' id='widget-icon-box-css' href='https://checkthemenus.com/wp-content/plugins/elementor/assets/css/widget-icon-box.min.css?ver=4.2.2' media='all' />
+<link rel='stylesheet' id='elementor-post-102-css' href='https://checkthemenus.com/wp-content/uploads/elementor/css/post-102.css?ver=1787083375' media='all' />
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css?family=Quicksand:300,400,500,600,700%7COpen%20Sans:300,400,500,600,700,800,300italic,400italic,500italic,600italic,700italic,800italic&#038;display=swap&#038;ver=1761742321" /><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Quicksand:300,400,500,600,700%7COpen%20Sans:300,400,500,600,700,800,300italic,400italic,500italic,600italic,700italic,800italic&#038;display=swap&#038;ver=1761742321" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Quicksand:300,400,500,600,700%7COpen%20Sans:300,400,500,600,700,800,300italic,400italic,500italic,600italic,700italic,800italic&#038;display=swap&#038;ver=1761742321" /></noscript><link rel='stylesheet' id='elementor-gf-local-roboto-css' href='https://checkthemenus.com/wp-content/uploads/elementor/google-fonts/css/roboto.css?ver=1742241769' media='all' />
+<link rel='stylesheet' id='elementor-gf-local-robotoslab-css' href='https://checkthemenus.com/wp-content/uploads/elementor/google-fonts/css/robotoslab.css?ver=1742241774' media='all' />
+<script type="text/javascript">
+            window._nslDOMReady = (function () {
+                const executedCallbacks = new Set();
+            
+                return function (callback) {
+                    /**
+                    * Third parties might dispatch DOMContentLoaded events, so we need to ensure that we only run our callback once!
+                    */
+                    if (executedCallbacks.has(callback)) return;
+            
+                    const wrappedCallback = function () {
+                        if (executedCallbacks.has(callback)) return;
+                        executedCallbacks.add(callback);
+                        callback();
+                    };
+            
+                    if (document.readyState === "complete" || document.readyState === "interactive") {
+                        wrappedCallback();
+                    } else {
+                        document.addEventListener("DOMContentLoaded", wrappedCallback);
+                    }
+                };
+            })();
+        </script><script id="jquery-core-js" src="https://checkthemenus.com/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>
+<script id="jquery-migrate-js" src="https://checkthemenus.com/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1"></script>
+<script id="ajax-login-script-js-extra">
+var ajax_login_object = {"ajaxurl":"https://checkthemenus.com/wp-admin/admin-ajax.php","redirecturl":"https://checkthemenus.com/","loadingmessage":"\u003Cspan class=\"alert alert-info\"\u003EPlease wait...\u003Ci class=\"fa fa-spinner fa-spin\"\u003E\u003C/i\u003E\u003C/span\u003E"};
+//# sourceURL=ajax-login-script-js-extra
+</script>
+<script id="ajax-login-script-js" src="https://checkthemenus.com/wp-content/themes/listingpro/assets/js/login.js?ver=7.0.4"></script>
+<script id="search-ajax-script-js-extra">
+var ajax_search_term_object = {"ajaxurl":"https://checkthemenus.com/wp-admin/admin-ajax.php","noresult":"Most recent ","listing":" Listings","resultfor":"Results For"};
+//# sourceURL=search-ajax-script-js-extra
+</script>
+<script id="search-ajax-script-js" src="https://checkthemenus.com/wp-content/themes/listingpro/assets/js/search-ajax.js?ver=7.0.4"></script>
+<script id="ajax-single-ajax-js-extra">
+var single_ajax_object = {"ajaxurl":"https://checkthemenus.com/wp-admin/admin-ajax.php"};
+//# sourceURL=ajax-single-ajax-js-extra
+</script>
+<script id="ajax-single-ajax-js" src="https://checkthemenus.com/wp-content/themes/listingpro/assets/js/single-ajax.js?ver=7.0.4"></script>
+<script id="ajax-approvereview-script-js-extra">
+var ajax_approvereview_object = {"ajaxurl":"https://checkthemenus.com/wp-admin/admin-ajax.php"};
+//# sourceURL=ajax-approvereview-script-js-extra
+</script>
+<script id="ajax-approvereview-script-js" src="https://checkthemenus.com/wp-content/themes/listingpro/assets/js/approve-review.js?ver=7.0.4"></script>
+<script id="listingpro_home_map-js-extra">
+var listingpro_home_map_object = {"ajaxurl":"https://checkthemenus.com/wp-admin/admin-ajax.php"};
+//# sourceURL=listingpro_home_map-js-extra
+</script>
+<script id="listingpro_home_map-js" src="https://checkthemenus.com/wp-content/themes/listingpro/assets/js/home-map.js?ver=7.0.4"></script>
+<script id="ajax-needlogin-ajax-js-extra">
+var needlogin_object = {"ajaxurl":"https://checkthemenus.com/wp-admin/admin-ajax.php"};
+//# sourceURL=ajax-needlogin-ajax-js-extra
+</script>
+<script id="ajax-needlogin-ajax-js" src="https://checkthemenus.com/wp-content/themes/listingpro/assets/js/needlogin-ajax.js?ver=7.0.4"></script>
+<script id="stripejs-js" src="https://checkthemenus.com/wp-content/themes/listingpro/assets/js/checkout.js?ver=7.0.4"></script>
+<script async data-wp-strategy="async" id="monsterinsights-frontend-script-js" src="https://checkthemenus.com/wp-content/plugins/google-analytics-for-wordpress/assets/js/frontend-gtag.min.js?ver=11.1.2"></script>
+<script data-cfasync="false" data-wpfc-render="false" type="text/javascript" id='monsterinsights-frontend-script-js-extra'>/* <![CDATA[ */
+var monsterinsights_frontend = {"js_events_tracking":"true","download_extensions":"doc,pdf,ppt,zip,xls,docx,pptx,xlsx","inbound_paths":"[{\"path\":\"\\\/go\\\/\",\"label\":\"affiliate\"},{\"path\":\"\\\/recommend\\\/\",\"label\":\"affiliate\"}]","home_url":"https:\/\/checkthemenus.com","hash_tracking":"false","v4_id":"G-LSTK92PYG4"};/* ]]> */
+</script>
+<script id="main-js" src="https://checkthemenus.com/wp-content/plugins/listingpro-plugin/assets/js/main.js?ver=7.0.4"></script>
+<script id="bookly-spin.min.js-js" src="https://checkthemenus.com/wp-content/plugins/bookly-responsive-appointment-booking-tool/frontend/resources/js/spin.min.js?ver=25.7"></script>
+<script id="bookly-globals-js-extra">
+var BooklyL10nGlobal = {"csrf_token":"6b954e8255","ajax_url_backend":"https://checkthemenus.com/wp-admin/admin-ajax.php","ajax_url_frontend":"https://checkthemenus.com/wp-admin/admin-ajax.php","mjsTimeFormat":"h:mm a","datePicker":{"format":"MMMM D, YYYY","monthNames":["January","February","March","April","May","June","July","August","September","October","November","December"],"daysOfWeek":["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],"firstDay":1,"monthNamesShort":["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"dayNames":["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"dayNamesShort":["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],"meridiem":{"am":"am","pm":"pm","AM":"AM","PM":"PM"}},"dateRange":{"format":"MMMM D, YYYY","applyLabel":"Apply","cancelLabel":"Cancel","fromLabel":"From","toLabel":"To","customRangeLabel":"Custom range","tomorrow":"Tomorrow","today":"Today","anyTime":"Any time","yesterday":"Yesterday","last_7":"Last 7 days","last_30":"Last 30 days","next_7":"Next 7 days","next_30":"Next 30 days","thisMonth":"This month","nextMonth":"Next month","lastMonth":"Last month","firstDay":1},"l10n":{"apply":"Apply","cancel":"Cancel","areYouSure":"Are you sure?"},"addons":[],"cloud_products":[],"data":{}};
+//# sourceURL=bookly-globals-js-extra
+</script>
+<script id="bookly-ladda.min.js-js" src="https://checkthemenus.com/wp-content/plugins/bookly-responsive-appointment-booking-tool/frontend/resources/js/ladda.min.js?ver=25.7"></script>
+<script id="bookly-moment.min.js-js" src="https://checkthemenus.com/wp-content/plugins/bookly-responsive-appointment-booking-tool/backend/resources/js/moment.min.js?ver=25.7"></script>
+<script id="bookly-hammer.min.js-js" src="https://checkthemenus.com/wp-content/plugins/bookly-responsive-appointment-booking-tool/frontend/resources/js/hammer.min.js?ver=25.7"></script>
+<script id="bookly-jquery.hammer.min.js-js" src="https://checkthemenus.com/wp-content/plugins/bookly-responsive-appointment-booking-tool/frontend/resources/js/jquery.hammer.min.js?ver=25.7"></script>
+<script id="bookly-qrcode.js-js" src="https://checkthemenus.com/wp-content/plugins/bookly-responsive-appointment-booking-tool/frontend/resources/js/qrcode.js?ver=25.7"></script>
+<script id="bookly-bookly.min.js-js-extra">
+var BooklyL10n = {"ajaxurl":"https://checkthemenus.com/wp-admin/admin-ajax.php","csrf_token":"6b954e8255","months":["January","February","March","April","May","June","July","August","September","October","November","December"],"days":["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"daysShort":["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],"monthsShort":["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"show_more":"Show more","sessionHasExpired":"Your session has expired. Please press \"Ok\" to refresh the page"};
+//# sourceURL=bookly-bookly.min.js-js-extra
+</script>
+<script id="bookly-bookly.min.js-js" src="https://checkthemenus.com/wp-content/plugins/bookly-responsive-appointment-booking-tool/frontend/resources/js/bookly.min.js?ver=25.7"></script>
+<script id="bookly-intlTelInput.min.js-js" src="https://checkthemenus.com/wp-content/plugins/bookly-responsive-appointment-booking-tool/frontend/resources/js/intlTelInput.min.js?ver=25.7"></script>
+<script id="seo-repair-kit-js" src="https://checkthemenus.com/wp-content/plugins/seo-repair-kit/public/js/seo-repair-kit-public.js?ver=2.1.9"></script>
+<script id="review-submit-ajax-js-extra">
+var ajax_review_object = {"ajaxurl":"https://checkthemenus.com/wp-admin/admin-ajax.php"};
+//# sourceURL=review-submit-ajax-js-extra
+</script>
+<script id="review-submit-ajax-js" src="https://checkthemenus.com/wp-content/themes/listingpro/assets/js/review-submit.js?ver=7.0.4"></script>
+<script id="mapsjs-js" src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDYFr5LMwzN9KBSNG9la0t9pQo9KksBUag&#038;libraries=places&#038;ver=7.0.4"></script>
+<script id="raphelmin-js" src="https://checkthemenus.com/wp-content/themes/listingpro/assets/js/raphael-min.js?ver=7.0.4"></script>
+<script id="morisjs-js" src="https://checkthemenus.com/wp-content/themes/listingpro/assets/js/morris.js?ver=7.0.4"></script>
+<script id="ajax-term-script-js-extra">
+var ajax_term_object = {"ajaxurl":"https://checkthemenus.com/wp-admin/admin-ajax.php"};
+//# sourceURL=ajax-term-script-js-extra
+</script>
+<script id="ajax-term-script-js" src="https://checkthemenus.com/wp-content/plugins/listingpro-plugin/assets/js/child-term.js?ver=7.0.4"></script>
+<link rel="https://api.w.org/" href="https://checkthemenus.com/wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="https://checkthemenus.com/wp-json/wp/v2/pages/102" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://checkthemenus.com/xmlrpc.php?rsd" />
+<meta name="generator" content="WordPress 7.0.4" />
+<link rel='shortlink' href='https://checkthemenus.com/' />
+<meta name="generator" content="Redux 4.5.13" /><meta name="generator" content="Elementor 4.2.2; features: e_font_icon_svg, additional_custom_breakpoints; settings: css_print_method-external, google_font-enabled, font_display-swap">
+			<style>
+				.e-con.e-parent:nth-of-type(n+4):not(.e-lazyloaded):not(.e-no-lazyload),
+				.e-con.e-parent:nth-of-type(n+4):not(.e-lazyloaded):not(.e-no-lazyload) * {
+					background-image: none !important;
+				}
+				@media screen and (max-height: 1024px) {
+					.e-con.e-parent:nth-of-type(n+3):not(.e-lazyloaded):not(.e-no-lazyload),
+					.e-con.e-parent:nth-of-type(n+3):not(.e-lazyloaded):not(.e-no-lazyload) * {
+						background-image: none !important;
+					}
+				}
+				@media screen and (max-height: 640px) {
+					.e-con.e-parent:nth-of-type(n+2):not(.e-lazyloaded):not(.e-no-lazyload),
+					.e-con.e-parent:nth-of-type(n+2):not(.e-lazyloaded):not(.e-no-lazyload) * {
+						background-image: none !important;
+					}
+				}
+			</style>
+			<link rel="icon" href="https://checkthemenus.com/wp-content/uploads/2024/12/cropped-Check-The-Menus-icon-32x32.png" sizes="32x32" />
+<link rel="icon" href="https://checkthemenus.com/wp-content/uploads/2024/12/cropped-Check-The-Menus-icon-192x192.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://checkthemenus.com/wp-content/uploads/2024/12/cropped-Check-The-Menus-icon-180x180.png" />
+<meta name="msapplication-TileImage" content="https://checkthemenus.com/wp-content/uploads/2024/12/cropped-Check-The-Menus-icon-270x270.png" />
+<script type="text/javascript">
+                jQuery(document).ready(function(){
+
+}); 
+         </script><style id="listingpro_options-dynamic-css" title="dynamic-css" class="redux-options-output">.menu-item a{font-family:Quicksand;font-weight:normal;font-style:normal;}</style>		<script type="text/javascript">
+			jQuery(document).ready(function() {
+				jQuery('select.form-control').removeClass('form-control').addClass('custom-form-control');
+			})
+		</script>
+		<style type="text/css">
+			.custom-form-control {
+				width: 100%;
+				padding: 10px;
+				line-height: 24px;
+				-webkit-appearance: textfield;
+			}
+		</style>
+	</head>
+
+	<body class="home wp-singular page-template page-template-template-page-full-width page-template-template-page-full-width-php page page-id-102 wp-theme-listingpro listing-skeleton-view-grid_view_v2 elementor-default elementor-kit-9 elementor-page elementor-page-102" data-submitlink="https://checkthemenus.com/submit-listing/" data-sliderstyle="style1" data-defaultmaplat="17.078109685709443" data-defaultmaplot="-61.79491328204892" data-lpsearchmode="titlematch" data-maplistingby="geolocaion" >
+				<input type="hidden" id="lpNonce" name="lpNonce" value="1b207a854a" /><input type="hidden" name="_wp_http_referer" value="/" />		<input type="hidden" id="start_of_weekk" value="1">
+		
+		<div id="page"  data-detail-page-style="lp_detail_page_styles3" data-lpattern="no_region" data-sitelogo="https://checkthemenus.com/wp-content/uploads/2024/12/Check-the-Menus-Logo-04-1.png" data-site-url="https://checkthemenus.com/" data-ipapi="ip_api" data-lpcurrentloconhome="1" data-mtoken="0" data-mtype="openstreet" data-mstyle="mapbox/streets-v11"  class="clearfix lp_detail_page_styles3">
+
+			<!--===========================header-views========================-->
+			
+
+
+<div class="lp-header pos-relative header-front-page-wrap No">
+    <div class="header-container  4  lp-header-bg " style="">
+                    
+<!--================================full width with blue background====================================-->
+<div class="lp-customize-header-outer lp-color-header-style lp-header-style-classic">
+    <header class="header-without-topbar header-normal pos-relative lp-header-full-width">
+        <div class="lp-header-overlay"></div> 
+        <div id="menu" class="menu-height-0 small-screen">
+                                <a href="https://checkthemenus.com/submit-listing/" class="lpl-button lpl-add-listing-loggedout">Add Listing</a>
+                                            <a class="lpl-button md-trigger" data-modal="modal-3">Sign In</a>
+                                        <ul id="menu-home-page-menu" class="mobile-menu"><li id="menu-item-292" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home current-menu-item page_item page-item-102 current_page_item menu-item-292"><a href="https://checkthemenus.com/" aria-current="page">Home</a></li>
+<li id="menu-item-293" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-293"><a href="https://checkthemenus.com/contact/">Contact</a></li>
+</ul>        </div>
+
+        <div class="lp-menu-bar header-bg-color-class">
+            <div class="fullwidth-header">
+                <div class="row">
+                    <div class="col-md-2 col-xs-6 lp-logo-container">
+                        <div class="lp-logo">
+                            <a href="https://checkthemenus.com/">
+                                <img src="https://checkthemenus.com/wp-content/uploads/2024/12/Check-the-Menus-Logo-04-1.png" alt="image" />                            </a>
+                        </div>
+                    </div>
+
+
+                    <div class="header-right-panel clearfix col-md-10 col-sm-10 col-xs-12">
+                                                                                                                            <!-- new classic setting header classes   -->
+                                                <div class="col-xs-3 mobile-nav-icon">
+
+
+                                                        <a href="#menu" class="nav-icon">
+                                <span class="icon-bar"></span>
+                                <span class="icon-bar"></span>
+                                <span class="icon-bar"></span>
+                            </a>
+                        </div>
+                        <div class="col-md-9 col-xs-9 lp-menu-container clearfix pull-right">
+                            <div class="pull-right contentlogin-flex">
+                                                                        <div class="lp-add-listing-btn">
+                                            <ul>
+                                                <li>
+
+                                                    <a href="https://checkthemenus.com/submit-listing/" class="header-list-icon-st6">
+                                                    <i class="fa fa-plus-circle" aria-hidden="true"></i>
+                                                        Add Listing                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                                                <div class="lp-joinus-icon-outer">
+                                    <div class="lp-joinus-icon  ">
+                                                <div class="lp-join-now">
+            <span>
+                <!-- Contacts icon by Icons8 -->
+                <i class="fa-solid fa-user"></i>            </span>
+                            <a class="md-trigger" data-modal="modal-3">Sign In</a>
+                        </div>
+    										                                    </div>
+                                </div>
+                            </div>
+                            <div class="pull-right padding-right-10">
+                                                                                                <div class="lp-menu menu  lp-menu-outer lp-nav-menu-after">
+                                    <div class="menu-home-page-menu-container"><ul id="menu-home-page-menu-2" class=""><li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home current-menu-item page_item page-item-102 current_page_item menu-item-292"><a href="https://checkthemenus.com/" aria-current="page">Home</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-293"><a href="https://checkthemenus.com/contact/">Contact</a></li>
+</ul></div>                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div><!-- ../menu-bar -->
+            </header>
+</div>
+<!--==================================Header Close=================================--><!-- Login Popup style2 -->
+
+<!-- Login Popup -->
+                    <div class="md-modal md-effect-3" id="modal-3">
+                <!--ajax based content-->
+            </div>
+
+        
+
+
+<!-- ../Login Popup -->
+
+
+
+<div class="md-overlay"></div> <!-- Overlay for Popup -->
+
+<!-- top notificaton bar -->
+<div class="lp-top-notification-bar"></div>
+<!-- end top notification-bar -->
+
+
+<!-- popup for quick view --->
+
+<div class="md-modal md-effect-3" id="listing-preview-popup">
     <div class="container">
-      <span>Saint John’s, Antigua &amp; Barbuda</span>
-      <span><a href="mailto:puente.enterprise@gmail.com">puente.enterprise@gmail.com</a> &nbsp; | &nbsp; <a href="tel:+12687806865">+1 (268) 780-6865</a></span>
+        <div class="md-content ">
+            <div class="row popup-inner-left-padding ">
+
+
+            </div>
+        </div>
     </div>
-  </div>
+    <a class="md-close widget-map-click"><i class="fa fa-close"></i></a>
+</div>
+<div class="md-overlay content-loading"></div>
 
-  <header>
-    <div class="container nav">
-      <a class="brand" href="#home" aria-label="Puente Enterprise home">
-        <img src="https://puenteenterprise.com/wp-content/uploads/2026/07/logo.png?w=120" alt="Puente Enterprise logo">
-        <span>Puente Enterprise</span>
-      </a>
-      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-        <a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#travel">Travel</a><a href="#testimonials">Testimonials</a><a href="#contact">Contact</a>
-      </nav>
-      <a class="btn btn-outline" href="#contact">Request Assistance</a>
-      <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
-    </div>
-  </header>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="container hero-content">
-        <span class="eyebrow" style="color:#ecd49a">Concierge service, thoughtfully delivered</span>
-        <h1>Your Trusted Concierge Partner in Antigua &amp; Barbuda</h1>
-        <p class="lead">Personal concierge, business support, property assistance and tailored travel planning designed to save you time and simplify your day.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#contact">Request a Consultation <span>→</span></a>
-          <a class="btn btn-secondary" href="#services">Explore Our Services</a>
-        </div>
-        <div class="hero-features">
-          <span><i class="check">✓</i> Personal attention</span>
-          <span><i class="check">✓</i> Reliable local coordination</span>
-          <span><i class="check">✓</i> Discreet professional service</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="section services" id="services">
-      <div class="container">
-        <div class="section-head">
-          <div><span class="eyebrow">What we do</span><h2>Support built around your life</h2></div>
-          <p>From everyday requests to detailed travel and business arrangements, Puente Enterprise delivers dependable support with care, discretion and local knowledge.</p>
-        </div>
-        <div class="service-grid">
-          <article class="service-card"><div class="icon">⌁</div><h3>Personal Concierge</h3><p>Errands, appointments, reservations and practical day-to-day assistance tailored to your schedule.</p><a class="text-link" href="#contact">Learn more →</a></article>
-          <article class="service-card"><div class="icon">▣</div><h3>Business Support</h3><p>Reliable administrative and operational support for entrepreneurs, professionals and organisations.</p><a class="text-link" href="#contact">Learn more →</a></article>
-          <article class="service-card"><div class="icon">⌂</div><h3>Property Solutions</h3><p>Property oversight, local coordination, inspections and trusted assistance when you cannot be there.</p><a class="text-link" href="#contact">Learn more →</a></article>
-          <article class="service-card"><div class="icon">✈</div><h3>Travel Concierge</h3><p>Personalised itineraries, transportation, bookings and destination support from arrival to departure.</p><a class="text-link" href="#travel">Learn more →</a></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="about">
-      <div class="container about-grid">
-        <div class="image-stack">
-          <img class="main-img" src="https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Professional business support meeting">
-          <img class="small-img" src="https://images.pexels.com/photos/261949/pexels-photo-261949.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Luxury property and pool">
-          <div class="experience-badge"><strong>Local</strong><span>knowledge you can rely on</span></div>
-        </div>
-        <div class="about-copy">
-          <span class="eyebrow">About Puente</span>
-          <h2>Your reliable connection to getting things done</h2>
-          <p>Puente means “bridge,” and that is exactly the role we play. We connect clients with trusted services, local resources and seamless coordination so that every detail is handled efficiently.</p>
-          <p>Whether you live in Antigua, manage a business, own property on the island or are planning a visit, our support is shaped around your priorities.</p>
-          <div class="benefit-list">
-            <span><i class="check">✓</i> One trusted point of contact</span>
-            <span><i class="check">✓</i> Tailored service plans</span>
-            <span><i class="check">✓</i> Responsive communication</span>
-            <span><i class="check">✓</i> Professional discretion</span>
-          </div>
-          <a class="btn btn-outline" href="#contact">Discover How We Can Help</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section why">
-      <div class="container">
-        <div class="section-head"><div><span class="eyebrow" style="color:#ecd49a">Why choose us</span><h2>Service that feels personal</h2></div><p>We combine local insight, dependable coordination and thoughtful attention to make every request easier to manage.</p></div>
-        <div class="why-grid">
-          <article class="why-card"><div class="number">01</div><h3>Local Knowledge</h3><p>Antigua and Barbuda-based support backed by an understanding of local services and destinations.</p></article>
-          <article class="why-card"><div class="number">02</div><h3>Personal Attention</h3><p>Each request is handled with care, discretion and attention to your individual preferences.</p></article>
-          <article class="why-card"><div class="number">03</div><h3>Reliable Coordination</h3><p>One trusted contact to organise service providers, schedules, bookings and follow-up.</p></article>
-          <article class="why-card"><div class="number">04</div><h3>Time-Saving Support</h3><p>Practical assistance designed to reduce stress and return valuable time to your day.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <div class="section-head"><div><span class="eyebrow">How it works</span><h2>Simple from the first conversation</h2></div><p>Our process keeps communication clear and ensures your needs are understood before arrangements begin.</p></div>
-        <div class="process-grid">
-          <article class="step"><div class="step-number">1</div><h3>Tell Us What You Need</h3><p>Contact Puente Enterprise and share your request, schedule, preferences and priorities.</p></article>
-          <article class="step"><div class="step-number">2</div><h3>Receive a Tailored Plan</h3><p>We review the details and recommend the service approach that best fits your needs.</p></article>
-          <article class="step"><div class="step-number">3</div><h3>We Handle the Details</h3><p>Arrangements, coordination and follow-up are managed while you remain informed.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section travel" id="travel">
-      <div class="container">
-        <div class="travel-panel">
-          <div class="travel-image" role="img" aria-label="Tropical Antigua resort coastline"></div>
-          <div class="travel-copy">
-            <span class="eyebrow">Travel concierge</span>
-            <h2>Experience Antigua without the planning stress</h2>
-            <p>From airport transfers and accommodation support to dining reservations, personalised itineraries and local experiences, we help make your visit smooth from beginning to end.</p>
-            <div class="mini-stats"><div class="mini-stat"><strong>Tailored</strong><span>itineraries</span></div><div class="mini-stat"><strong>Local</strong><span>recommendations</span></div><div class="mini-stat"><strong>Responsive</strong><span>support</span></div></div>
-            <a class="btn btn-primary" href="#contact">Plan Your Visit</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section testimonials" id="testimonials">
-      <div class="container">
-        <div class="section-head"><div><span class="eyebrow">Client experiences</span><h2>Trusted support, remembered service</h2></div><p>Placeholder testimonials are included below and can be replaced with verified client feedback before launch.</p></div>
-        <div class="quote-grid">
-          <article class="quote"><div class="stars">★★★★★</div><blockquote>“Puente made every part of our visit easier. Transportation, reservations and last-minute changes were handled with professionalism.”</blockquote><div class="client"><div class="avatar">AM</div><div><strong>Andrea M.</strong><span>Travel concierge client</span></div></div></article>
-          <article class="quote"><div class="stars">★★★★★</div><blockquote>“Having one reliable local contact saved us hours of coordination. Communication was clear and the service was extremely dependable.”</blockquote><div class="client"><div class="avatar">JR</div><div><strong>James R.</strong><span>Property support client</span></div></div></article>
-          <article class="quote"><div class="stars">★★★★★</div><blockquote>“The team understood exactly what our business needed and followed through on every detail. The support felt both personal and professional.”</blockquote><div class="client"><div class="avatar">KS</div><div><strong>Karen S.</strong><span>Business support client</span></div></div></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="cta" id="contact">
-      <div class="container">
-        <span class="eyebrow" style="color:#ecd49a">Let us simplify the details</span>
-        <h2>Need dependable support in Antigua &amp; Barbuda?</h2>
-        <p>Tell us what you need and we will help create a practical, personalised solution.</p>
-        <div class="hero-actions" style="justify-content:center"><a class="btn btn-primary" href="mailto:puente.enterprise@gmail.com">Email Puente Enterprise</a><a class="btn btn-secondary" href="https://wa.me/12687806865">Message on WhatsApp</a></div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
+<div class="md-modal md-effect-map-btn" id="grid-show-popup">
     <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand"><a class="brand" href="#home" style="color:white"><img src="https://puenteenterprise.com/wp-content/uploads/2026/07/logo.png?w=120" alt="Puente Enterprise logo"><span>Puente Enterprise</span></a><p>Professional concierge, business support, property solutions and travel planning services designed to simplify your life.</p><div class="socials"><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="Instagram">◎</a><a href="https://wa.me/12687806865" aria-label="WhatsApp">w</a></div></div>
-        <div><h4>Quick Links</h4><ul><li><a href="#about">About Us</a></li><li><a href="#services">Services</a></li><li><a href="#travel">Travel</a></li><li><a href="#testimonials">Testimonials</a></li></ul></div>
-        <div><h4>Services</h4><ul><li>Personal Concierge</li><li>Business Support</li><li>Property Solutions</li><li>Travel Planning</li></ul></div>
-        <div><h4>Contact</h4><ul><li>Saint John’s, Antigua, W.I.</li><li><a href="tel:+12687806865">+1 (268) 780-6865</a></li><li><a href="mailto:puente.enterprise@gmail.com">puente.enterprise@gmail.com</a></li><li>Mon–Fri: 8:30am–4:30pm</li></ul></div>
-      </div>
-      <div class="footer-bottom"><span>© <span id="year"></span> Puente Enterprise. All rights reserved.</span><span><a href="#">Privacy Policy</a> &nbsp; | &nbsp; <a href="#">Terms of Service</a></span></div>
+        <div class="md-content ">
+            <div class="row grid-show-popup" data-loader="https://checkthemenus.com/wp-content/themes/listingpro/assets/images/content-loader.gif">
+                <img alt='image' src="https://checkthemenus.com/wp-content/themes/listingpro/assets/images/content-loader.gif" />
+            </div>
+        </div>
     </div>
-  </footer>
+    <a class="md-close widget-map-click"><i class="fa fa-close"></i></a>
+</div>
 
-  <script>
-    const menuBtn=document.getElementById('menuBtn');
-    const navLinks=document.getElementById('navLinks');
-    menuBtn.addEventListener('click',()=>navLinks.classList.toggle('open'));
-    navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
-    document.getElementById('year').textContent=new Date().getFullYear();
-  </script>
+<!--hidden google map-->
+<div id="lp-hidden-map" style="width:300px;height:300px;position:absolute;left:-300000px"></div>
+
+<!-- new code for 2.6.15 -->
+<div class="modal fade" id="lp_report_listing" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <input type="hidden" id="lp_posttype" name="lp_posttype" value="">
+    <input type="hidden" id="lp_postid" name="lp_postid" value="">
+    <input type="hidden" id="lp_reportedby" name="lp_reportedby" value="">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <button id="lp_close_reason" type="button" class="close-report-btn" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true"><i class="fa fa-close"></i></span>
+            </button>
+            <div class="modal-body">
+                <form>
+                    <div class="form-group">
+                        <label for="lp_report_reason" class="col-form-label">Why Are You Reporting this <span class="lp-report-title">Listing?</span></label>
+                        <textarea class="form-control" id="lp_report_reason" name="lp_report_reason" placeholder="Please provide your reason here..."></textarea>
+                    </div>
+                </form>
+                <button id="lp-report-this-listing" type="button" class="btn btn-primary">Report Now!</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- new code for 2.6.15 -->						
+						<div class="lp-home-banner-contianer lp-home-banner-with-loc" style="height:710px;">
+
+							<div class="page-header-overlay"></div>
+							
+							
+								
+								<div class="lp-home-banner-contianer-inner <br />
+<b>Warning</b>:  Undefined variable $addclass_for_tranparent_cat_view_classic in <b>H:\root\home\altitude-001\www\checkthemenus\wp-content\themes\listingpro\templates\banner.php</b> on line <b>328</b><br />
+ ">
+									<div class="container">
+										<div class="row">
+											<div class="col-md-12 col-sm-12 text-center lp_auto_loc_container">
+																									<h1 data-locnmethod="withip">Search for a menu from one of our locations</h1>
+																																			</div>
+											<div class="col-md-8 col-xs-12 col-md-offset-2 col-sm-offset-0">
+												    <div class="lp-search-bar clearfix">
+        <form autocomplete="off" class="form-inline" action="https://checkthemenus.com" method="get"
+            accept-charset="UTF-8">
+
+                            <div class="form-group lp-suggested-search  ">
+                    <div class="input-group-addon lp-border">What</div>
+                    <div class="pos-relative">
+                        <div class="what-placeholder pos-relative" data-holder="">
+                            <input autocomplete="off" type="text"
+                                class="lp-suggested-search js-typeahead-input lp-search-input form-control ui-autocomplete-input dropdown_fields"
+                                name="select" id="select" placeholder="Search for Restaurant or Food Item"
+                                data-prev-value='0'
+                                data-noresult="More results for">
+                            <i class="cross-search-q fa fa-times-circle" aria-hidden="true"></i>
+                            <img alt="image" class='loadinerSearch' width="100px"
+                                src="https://checkthemenus.com/wp-content/themes/listingpro/assets/images/search-load.gif" />
+
+                        </div>
+                        <div id="input-dropdown">
+                            <ul>
+                                <li class="lp-wrap-cats" data-catid="57"><img class="d-icon" alt="image" src="data:image/png;base64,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" /><span class="lp-s-cat">Restaurant</span></li>
+                            </ul>
+                            <!-- New Update 2.7.0 -->
+                            <div style="display:none" id="def-cats">&lt;li class=&quot;lp-wrap-cats&quot; data-catid=&quot;57&quot;&gt;&lt;img class=&quot;d-icon&quot; alt=&quot;image&quot; src=&quot;data:image/png;base64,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&quot; /&gt;&lt;span class=&quot;lp-s-cat&quot;&gt;Restaurant&lt;/span&gt;&lt;/li&gt;</div>
+                            <!-- End New Update 2.7.0 -->
+                        </div>
+                    </div>
+
+                </div>
+            
+            
+                    <div class="form-group lp-location-search ">
+                        <div class="input-group-addon lp-border lp-where">Where</div>
+                        <div data-option="no" class="ui-widget">
+                            <i class="fa fa-crosshairs"></i>
+                            <select class="select2" name="lp_s_loc" id="searchlocation">
+                                <option id="def_location" value="">Location</option>
+                                <option  value="80">Restaurants</option>                            </select>
+                        </div>
+                    </div>
+
+                                <div class="form-group pull-right ">
+                    <div class="lp-search-bar-right">
+                        <input value="Search" class="lp-search-btn"
+                            type="submit">
+                        <i class="fa-solid fa-magnifying-glass lp-search-icon"></i>
+                        <img alt="image" src="https://checkthemenus.com/wp-content/themes/listingpro/assets/images/ellipsis.gif"
+                            class="searchloading">
+                    </div>
+                </div>
+                        <input type="hidden" name="lp_s_tag" id="lp_s_tag">
+            <input type="hidden" name="lp_s_cat" id="lp_s_cat">
+            <input type="hidden" name="s" value="home">
+            <input type="hidden" name="post_type" value="listing">
+
+        </form>
+
+    </div>
+
+																									<div class="text-center lp-search-description">
+																													<p>Just looking around? Let us suggest you something hot &amp; happening! </p>
+																																											<img src="https://checkthemenus.com/wp-content/themes/listingpro/assets/images/banner-arrow.png" alt="banner-arrow" class="banner-arrow" />
+
+																											</div>
+																							</div>
+										</div>
+									</div>
+
+								
+								</div><!-- ../Home Search Container -->
+															
+						
+						    </div>
+    <!--==================================Header Close=================================-->
+
+    <!--================================== Search Close =================================-->
+    
+    <!--================================== Search Close =================================-->
+</div>							<div class="home-categories-area 						 
+						new-banner-view-category-st						 
+						">
+					<div class="lp-section-row margin-bottom-60"><div class="container"><div class="row"><div class="col-md-12"><ul class="lp-home-categoires padding-left-0 new-banner-category-view4   "><li><a href="https://checkthemenus.com/features/accepts-credit-cards/" class="lp-border-radius-5"><span><p id="cat-img-bg"><i class="fa fa-credit-card"></i></p>Accepts Credit cards</span></a></li><li><a href="https://checkthemenus.com/features/catering/" class="lp-border-radius-5"><span><p id="cat-img-bg"><i class="fa  fa-address-book-o"></i></p>Catering</span></a></li><li><a href="https://checkthemenus.com/features/dine-in-restaurants/" class="lp-border-radius-5"><span><p id="cat-img-bg"><i class="fa fa-cutlery"></i></p>Dine-In</span></a></li><li><a href="https://checkthemenus.com/features/hidden-gems/" class="lp-border-radius-5"><span><p id="cat-img-bg"><i class="fa fa-diamond"></i></p>Hidden Gems</span></a></li></ul></div></div></div></div>				</div>
+						 <section>
+				<div data-elementor-type="wp-page" data-elementor-id="102" class="elementor elementor-102">
+						<section class="elementor-section elementor-top-section elementor-element elementor-element-18ecf48 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="18ecf48" data-element_type="section" data-e-type="section">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-3b91810" data-id="3b91810" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-c6c142c elementor-widget elementor-widget-text-editor" data-id="c6c142c" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<h3 style="text-align: center;"><i class="fa fa-map-marker"></i> Menus </h3>								</div>
+				</div>
+				<div class="elementor-element elementor-element-e3e8612 elementor-widget elementor-widget-listing-locations" data-id="e3e8612" data-element_type="widget" data-e-type="widget" data-widget_type="listing-locations.default">
+				<div class="elementor-widget-container">
+					<div class="lp-section-content-container"> <div class="lp-locations">   <div class="lp-locations-slider"> <div class="col-md-2 col-xs-6">
+                        <div class="lp-location-box">
+                            <div class="lp-location-thumb">
+                                <a href="https://checkthemenus.com/location/antigua-barbuda/"><img decoding="async" src="https://checkthemenus.com/wp-content/uploads/2025/10/Black-and-White-Flat-Illustrative-BBQ-Restaurant-Logo-270x400-185x175.jpg" alt="Restaurants"></a>
+                            </div>
+                            <div class="lp-location-bottom">
+                                <a href="https://checkthemenus.com/location/antigua-barbuda/"><span class="lp-cat-name">Restaurants</span> <span class="lp-cat-list-count">94 Listings</span></a>
+                            </div>
+                        </div>
+                    </div>   <div class="clearfix"></div> </div></div></div>				</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-25a2986 elementor-section-height-min-height elementor-section-content-middle elementor-section-boxed elementor-section-height-default elementor-section-items-middle" data-id="25a2986" data-element_type="section" data-e-type="section">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-3e10cf6" data-id="3e10cf6" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-f2390eb elementor-widget elementor-widget-listing-posts" data-id="f2390eb" data-element_type="widget" data-e-type="widget" data-widget_type="listing-posts.default">
+				<div class="elementor-widget-container">
+					<div class="lp-section-content-container listingcampaings">    <div class="lp-listings grid-style">        <div class="row">
+
+
+<div class="col-md-4 margin-bottom-class grid_view_s4 loop-grid-clearfix" data-title="Joe Mikes Hotel Restaurant Casino &amp; Catering" data-postid="6120"   data-lattitue="17.119914677163443" data-longitute="-61.843450164419465" data-posturl="https://checkthemenus.com/listing/joe-mikes-hotel-restaurant-casino-catering/">
+
+
+
+    <div class="lp-listing">
+
+
+
+        <div class="lp-listing-top">
+
+
+
+            <a href="#" data-post-id="6120" data-post-type="list" class="lp-listing-favrt add-to-fav-v2">
+
+
+
+                <i class="fa fa-heart-o" aria-hidden="true"></i>
+
+
+
+            </a>
+
+
+
+
+
+
+
+            <span class="cat-icon" style="display:none;"><img decoding="async" class="icon icons8-Food" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAADfUlEQVRoge2ZIVDjQBSGTyAqKioqKhAVFQgEAoFAVCAQiAoEAoFAIE6cQCAqOnMCgUAgKpEIBOLECQSiouIE4kQFAlFRgUAgEBXfifyZ2wvJZneTwDHTnck03ex7+7683fdet1++LNqiLdqnaUANWAcOgIGufWCjDOVNoFmCnbY51oAL4ImoPQJ3uibACzAuBASMgHvgW4m2x7oPgV8y/g7YA2op45rAEJgDOyETHQHPmnBeFgywqjf8ApwBK45yp8A0DdYm1BTEib7vlgED7AjgDmh7ytaAV6DrI7QHzEz6ojBAT/KnwFKgjnH8cl0FzoCfKf1BMEBbHj71kUvRcwkMfAR+AMOMZ94wChqjUE8YerxBfgN9y3NnGKCjyLTmbEC2rhFw7CNwneURY4wTDNAHHpwnt+t69grBwDFw7zAuF0bL4dJ58mw924pa7gka2NJyyBXKgwG+A7ceNmfNcw1c+QrViMoD6/IyxmfCKKE+FtnoymuvwHaI8IZPWZAFAzRkRM/biL86joFpqHycT6ZAy3H8GxigLo/cBNrQUHJ2T4QpSmoKeZMQGEGMZIhTTZWib6j53WusDEX1AjAPBSGOpKcbIp+msAhMUOiVR+fAYYi8TXERmPNEf0v55U0UApaBGwWIciGMSQrDCGKiIDLX/aWukfLXhBJKmiph4o07kp6WQmsMcgZsVgqQMKwIzAyoV22jcwuE6RH9QjzPH/2OTUvj1RNm87+CSSS78aeESWZs12VGVPzFBxofC5OESPRbl5lA9o3vHwNjgajpc1XPp0RHPo+Cu8Yo44lOFwcfApMFoWcjQcTJbkx0dnugSDUzYTRu3ZB/HxiLJ5aJKuQlA2KUzBPaR//AqL+HDjkqh8nxxBDo2iBsMJJrGWOqgbF4ooOOPF0gbDDq7wNHlcDkeOIr0TmuM4QNRtFsyQga5cDkeKKre28IG4z6r1BpXxgmxxNbRMVfMIQNxvhsy0PhMFKc5ol4DReGsMGo/yae34DxOiqND+a6if5O6J4IhdGzrjyzS5RY265K+8DE+L4MXOi+dIg8GO2Zhu6fgF1XhcdE5UW8Vus45omqYIznz7ge8hH9PTyP94MxQaUQiblm2iMdo3+gfdLwUXYimLjwA7itGsKYf4Xon+S5gCYU+Ed3XW/hHNirwN68+WtEBedQdnTypRZt0RYtq/0BT5ivO4NOzvMAAAAASUVORK5CYII=" alt="cat-icon"></span>
+
+
+                            <a href="https://checkthemenus.com/listing-category/restaurant/" class="lp-listing-cat simptip-position-top simptip-movable" data-tooltip="Restaurant"><img decoding="async" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAADfUlEQVRoge2ZIVDjQBSGTyAqKioqKhAVFQgEAoFAVCAQiAoEAoFAIE6cQCAqOnMCgUAgKpEIBOLECQSiouIE4kQFAlFRgUAgEBXfifyZ2wvJZneTwDHTnck03ex7+7683fdet1++LNqiLdqnaUANWAcOgIGufWCjDOVNoFmCnbY51oAL4ImoPQJ3uibACzAuBASMgHvgW4m2x7oPgV8y/g7YA2op45rAEJgDOyETHQHPmnBeFgywqjf8ApwBK45yp8A0DdYm1BTEib7vlgED7AjgDmh7ytaAV6DrI7QHzEz6ojBAT/KnwFKgjnH8cl0FzoCfKf1BMEBbHj71kUvRcwkMfAR+AMOMZ94wChqjUE8YerxBfgN9y3NnGKCjyLTmbEC2rhFw7CNwneURY4wTDNAHHpwnt+t69grBwDFw7zAuF0bL4dJ58mw924pa7gka2NJyyBXKgwG+A7ceNmfNcw1c+QrViMoD6/IyxmfCKKE+FtnoymuvwHaI8IZPWZAFAzRkRM/biL86joFpqHycT6ZAy3H8GxigLo/cBNrQUHJ2T4QpSmoKeZMQGEGMZIhTTZWib6j53WusDEX1AjAPBSGOpKcbIp+msAhMUOiVR+fAYYi8TXERmPNEf0v55U0UApaBGwWIciGMSQrDCGKiIDLX/aWukfLXhBJKmiph4o07kp6WQmsMcgZsVgqQMKwIzAyoV22jcwuE6RH9QjzPH/2OTUvj1RNm87+CSSS78aeESWZs12VGVPzFBxofC5OESPRbl5lA9o3vHwNjgajpc1XPp0RHPo+Cu8Yo44lOFwcfApMFoWcjQcTJbkx0dnugSDUzYTRu3ZB/HxiLJ5aJKuQlA2KUzBPaR//AqL+HDjkqh8nxxBDo2iBsMJJrGWOqgbF4ooOOPF0gbDDq7wNHlcDkeOIr0TmuM4QNRtFsyQga5cDkeKKre28IG4z6r1BpXxgmxxNbRMVfMIQNxvhsy0PhMFKc5ol4DReGsMGo/yae34DxOiqND+a6if5O6J4IhdGzrjyzS5RY265K+8DE+L4MXOi+dIg8GO2Zhu6fgF1XhcdE5UW8Vus45omqYIznz7ge8hH9PTyP94MxQaUQiblm2iMdo3+gfdLwUXYimLjwA7itGsKYf4Xon+S5gCYU+Ed3XW/hHNirwN68+WtEBedQdnTypRZt0RYtq/0BT5ivO4NOzvMAAAAASUVORK5CYII=" alt="Restaurant"></a>
+
+
+
+                        
+
+
+                    
+
+
+            
+
+
+            <div class="clearfix lp-listing-discount-outer">
+
+
+
+                
+                
+
+
+
+
+            </div>
+
+
+
+            <div class="lp-listing-top-thumb">
+
+
+
+                <a href="https://checkthemenus.com/listing/joe-mikes-hotel-restaurant-casino-catering/"><img decoding="async" src="https://checkthemenus.com/wp-content/uploads/2026/05/302741847_480743474061101_2996418255653441368_n-372x240.jpg" alt="Joe Mikes Hotel Restaurant Casino &amp; Catering"></a>
+
+
+
+            </div>
+
+
+
+        </div>
+
+
+
+        <div class="lp-listing-bottom">
+
+
+
+            
+            <span class="cat-icon" style="display:none;"><img decoding="async" class="icon icons8-Food" src="data:image/png;base64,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" alt="cat-icon"></span>
+                            <a href="https://checkthemenus.com/listing-category/restaurant/" class="lp-listing-cat">Restaurant</a>
+
+                        
+                    
+            
+            
+            <a title="Closed Now~" class="lp-open-timing li-listing-clock-outer li-listing-clock red-tooltip status-red "><i class="fa fa-clock-o" aria-hidden="true"></i> Closed Now</a>
+            <div class="clearfix"></div>
+
+            <h4> <a href="https://checkthemenus.com/listing/joe-mikes-hotel-restaurant-casino-catering/">Joe Mikes Hotel Restauran... </a></h4>
+
+
+
+            <div class="lp-listing-cats">
+
+
+
+                
+
+
+                        <a href="https://checkthemenus.com/list-tags/burger/">
+
+
+
+                            burger,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/chicken/">
+
+
+
+                            Chicken,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/fish/">
+
+
+
+                            Fish,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/pasta/">
+
+
+
+                            Pasta,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/pizza/">
+
+
+
+                            Pizza,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/salad/">
+
+
+
+                            Salad,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/seafood/">
+
+
+
+                            Seafood,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/wings/">
+
+
+
+                            wings,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/wrap/">
+
+
+
+                            wrap
+
+
+                        </a>
+
+
+
+                        
+
+
+
+
+
+
+            </div>
+
+
+
+            <div class="lp-listing-stars">
+
+
+
+                
+                    <span class="lp-ann-btn lp-no-review-btn">Be the first to review!</span>
+
+                    
+
+
+            </div>
+
+
+
+            <div class="lp-listing-location"><i class="fa fa-map-marker" aria-hidden="true"></i> <a href="https://checkthemenus.com/location/antigua-barbuda/">Restaurants</a></div>
+
+
+            <div class="clearfix"></div>
+
+
+
+            
+
+
+        </div>
+
+        
+            <div class="lp-new-grid-bottom-button">
+
+                <ul class="clearfix">
+
+
+
+                    
+                        <li onclick="myFuction(this)" class="show-number-wrap hereIam" style="">
+
+                            <p><i class="fa fa-phone" aria-hidden="true"></i> <span class="show-number">call</span><a href="tel:+12684621142" class="grind-number">+12684621142</a></p>
+
+                        </li>
+
+                    
+                    
+                        <li style="">
+
+                            <a href="" data-lid="6120" data-lat="17.119914677163443" data-lng="-61.843450164419465" class="show-loop-map-popup"><i class="fa fa-map-pin" aria-hidden="true"></i> Show Map</a>
+
+                        </li>
+
+                    
+                    
+                </ul>
+
+            </div>
+
+        
+    </div>
+
+
+
+</div>
+
+
+
+
+
+
+<div class="col-md-4 margin-bottom-class grid_view_s4 loop-grid-clearfix" data-title="Green Lounge Escape" data-postid="5958"   data-lattitue="17.15877572826371" data-longitute="-61.822375599999994" data-posturl="https://checkthemenus.com/listing/green-lounge-escape/">
+
+
+
+    <div class="lp-listing">
+
+
+
+        <div class="lp-listing-top">
+
+
+
+            <a href="#" data-post-id="5958" data-post-type="list" class="lp-listing-favrt add-to-fav-v2">
+
+
+
+                <i class="fa fa-heart-o" aria-hidden="true"></i>
+
+
+
+            </a>
+
+
+
+
+
+
+
+            <span class="cat-icon" style="display:none;"><img decoding="async" class="icon icons8-Food" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAADfUlEQVRoge2ZIVDjQBSGTyAqKioqKhAVFQgEAoFAVCAQiAoEAoFAIE6cQCAqOnMCgUAgKpEIBOLECQSiouIE4kQFAlFRgUAgEBXfifyZ2wvJZneTwDHTnck03ex7+7683fdet1++LNqiLdqnaUANWAcOgIGufWCjDOVNoFmCnbY51oAL4ImoPQJ3uibACzAuBASMgHvgW4m2x7oPgV8y/g7YA2op45rAEJgDOyETHQHPmnBeFgywqjf8ApwBK45yp8A0DdYm1BTEib7vlgED7AjgDmh7ytaAV6DrI7QHzEz6ojBAT/KnwFKgjnH8cl0FzoCfKf1BMEBbHj71kUvRcwkMfAR+AMOMZ94wChqjUE8YerxBfgN9y3NnGKCjyLTmbEC2rhFw7CNwneURY4wTDNAHHpwnt+t69grBwDFw7zAuF0bL4dJ58mw924pa7gka2NJyyBXKgwG+A7ceNmfNcw1c+QrViMoD6/IyxmfCKKE+FtnoymuvwHaI8IZPWZAFAzRkRM/biL86joFpqHycT6ZAy3H8GxigLo/cBNrQUHJ2T4QpSmoKeZMQGEGMZIhTTZWib6j53WusDEX1AjAPBSGOpKcbIp+msAhMUOiVR+fAYYi8TXERmPNEf0v55U0UApaBGwWIciGMSQrDCGKiIDLX/aWukfLXhBJKmiph4o07kp6WQmsMcgZsVgqQMKwIzAyoV22jcwuE6RH9QjzPH/2OTUvj1RNm87+CSSS78aeESWZs12VGVPzFBxofC5OESPRbl5lA9o3vHwNjgajpc1XPp0RHPo+Cu8Yo44lOFwcfApMFoWcjQcTJbkx0dnugSDUzYTRu3ZB/HxiLJ5aJKuQlA2KUzBPaR//AqL+HDjkqh8nxxBDo2iBsMJJrGWOqgbF4ooOOPF0gbDDq7wNHlcDkeOIr0TmuM4QNRtFsyQga5cDkeKKre28IG4z6r1BpXxgmxxNbRMVfMIQNxvhsy0PhMFKc5ol4DReGsMGo/yae34DxOiqND+a6if5O6J4IhdGzrjyzS5RY265K+8DE+L4MXOi+dIg8GO2Zhu6fgF1XhcdE5UW8Vus45omqYIznz7ge8hH9PTyP94MxQaUQiblm2iMdo3+gfdLwUXYimLjwA7itGsKYf4Xon+S5gCYU+Ed3XW/hHNirwN68+WtEBedQdnTypRZt0RYtq/0BT5ivO4NOzvMAAAAASUVORK5CYII=" alt="cat-icon"></span>
+
+
+                            <a href="https://checkthemenus.com/listing-category/restaurant/" class="lp-listing-cat simptip-position-top simptip-movable" data-tooltip="Restaurant"><img decoding="async" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAADfUlEQVRoge2ZIVDjQBSGTyAqKioqKhAVFQgEAoFAVCAQiAoEAoFAIE6cQCAqOnMCgUAgKpEIBOLECQSiouIE4kQFAlFRgUAgEBXfifyZ2wvJZneTwDHTnck03ex7+7683fdet1++LNqiLdqnaUANWAcOgIGufWCjDOVNoFmCnbY51oAL4ImoPQJ3uibACzAuBASMgHvgW4m2x7oPgV8y/g7YA2op45rAEJgDOyETHQHPmnBeFgywqjf8ApwBK45yp8A0DdYm1BTEib7vlgED7AjgDmh7ytaAV6DrI7QHzEz6ojBAT/KnwFKgjnH8cl0FzoCfKf1BMEBbHj71kUvRcwkMfAR+AMOMZ94wChqjUE8YerxBfgN9y3NnGKCjyLTmbEC2rhFw7CNwneURY4wTDNAHHpwnt+t69grBwDFw7zAuF0bL4dJ58mw924pa7gka2NJyyBXKgwG+A7ceNmfNcw1c+QrViMoD6/IyxmfCKKE+FtnoymuvwHaI8IZPWZAFAzRkRM/biL86joFpqHycT6ZAy3H8GxigLo/cBNrQUHJ2T4QpSmoKeZMQGEGMZIhTTZWib6j53WusDEX1AjAPBSGOpKcbIp+msAhMUOiVR+fAYYi8TXERmPNEf0v55U0UApaBGwWIciGMSQrDCGKiIDLX/aWukfLXhBJKmiph4o07kp6WQmsMcgZsVgqQMKwIzAyoV22jcwuE6RH9QjzPH/2OTUvj1RNm87+CSSS78aeESWZs12VGVPzFBxofC5OESPRbl5lA9o3vHwNjgajpc1XPp0RHPo+Cu8Yo44lOFwcfApMFoWcjQcTJbkx0dnugSDUzYTRu3ZB/HxiLJ5aJKuQlA2KUzBPaR//AqL+HDjkqh8nxxBDo2iBsMJJrGWOqgbF4ooOOPF0gbDDq7wNHlcDkeOIr0TmuM4QNRtFsyQga5cDkeKKre28IG4z6r1BpXxgmxxNbRMVfMIQNxvhsy0PhMFKc5ol4DReGsMGo/yae34DxOiqND+a6if5O6J4IhdGzrjyzS5RY265K+8DE+L4MXOi+dIg8GO2Zhu6fgF1XhcdE5UW8Vus45omqYIznz7ge8hH9PTyP94MxQaUQiblm2iMdo3+gfdLwUXYimLjwA7itGsKYf4Xon+S5gCYU+Ed3XW/hHNirwN68+WtEBedQdnTypRZt0RYtq/0BT5ivO4NOzvMAAAAASUVORK5CYII=" alt="Restaurant"></a>
+
+
+
+                        
+
+
+                    
+
+
+            
+
+
+            <div class="clearfix lp-listing-discount-outer">
+
+
+
+                
+                
+
+
+
+
+            </div>
+
+
+
+            <div class="lp-listing-top-thumb">
+
+
+
+                <a href="https://checkthemenus.com/listing/green-lounge-escape/"><img decoding="async" src="https://checkthemenus.com/wp-content/uploads/2026/04/589102306_122104569615130795_422343837764869735_n.jpg" alt="Green Lounge Escape"></a>
+
+
+
+            </div>
+
+
+
+        </div>
+
+
+
+        <div class="lp-listing-bottom">
+
+
+
+            
+            <span class="cat-icon" style="display:none;"><img decoding="async" class="icon icons8-Food" src="data:image/png;base64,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" alt="cat-icon"></span>
+                            <a href="https://checkthemenus.com/listing-category/restaurant/" class="lp-listing-cat">Restaurant</a>
+
+                        
+                    
+            
+            
+            <a title="day off" class="lp-open-timing li-listing-clock-outer li-listing-clock red-tooltip status-red "><i class="fa fa-clock-o" aria-hidden="true"></i> Day Off</a>
+            <div class="clearfix"></div>
+
+            <h4> <a href="https://checkthemenus.com/listing/green-lounge-escape/">Green Lounge Escape </a></h4>
+
+
+
+            <div class="lp-listing-cats">
+
+
+
+                
+
+
+                        <a href="https://checkthemenus.com/list-tags/asian/">
+
+
+
+                            asian,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/asian-sesame/">
+
+
+
+                            asian sesame,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/beef-burger/">
+
+
+
+                            beef burger,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/beef-taco/">
+
+
+
+                            beef taco,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/boil/">
+
+
+
+                            boil,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/burger/">
+
+
+
+                            burger,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/chicken/">
+
+
+
+                            Chicken,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/garlic-bread/">
+
+
+
+                            garlic bread,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/jerk/">
+
+
+
+                            jerk,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/jerk-chicken/">
+
+
+
+                            jerk chicken,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/lobster/">
+
+
+
+                            Lobster,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/pork-taco/">
+
+
+
+                            pork taco,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/ribs/">
+
+
+
+                            Ribs,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/salad/">
+
+
+
+                            Salad,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/seafood-boil/">
+
+
+
+                            seafood boil,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/seasoned-rice/">
+
+
+
+                            Seasoned Rice,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/soy-chicken/">
+
+
+
+                            soy chicken,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/steak-bites/">
+
+
+
+                            steak bites,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/stir-fry/">
+
+
+
+                            stir fry,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/sushi/">
+
+
+
+                            sushi,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/sweet-chili-shrimp/">
+
+
+
+                            sweet chili shrimp,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/taco/">
+
+
+
+                            taco,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/tacos/">
+
+
+
+                            tacos,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/tapas/">
+
+
+
+                            tapas
+
+
+                        </a>
+
+
+
+                        
+
+
+
+
+
+
+            </div>
+
+
+
+            <div class="lp-listing-stars">
+
+
+
+                
+                    <span class="lp-ann-btn lp-no-review-btn">Be the first to review!</span>
+
+                    
+
+
+            </div>
+
+
+
+            <div class="lp-listing-location"><i class="fa fa-map-marker" aria-hidden="true"></i> <a href="https://checkthemenus.com/location/antigua-barbuda/">Restaurants</a></div>
+
+
+            <div class="clearfix"></div>
+
+
+
+            
+
+
+        </div>
+
+        
+            <div class="lp-new-grid-bottom-button">
+
+                <ul class="clearfix">
+
+
+
+                    
+                    
+                        <li style="">
+
+                            <a href="" data-lid="5958" data-lat="17.15877572826371" data-lng="-61.822375599999994" class="show-loop-map-popup"><i class="fa fa-map-pin" aria-hidden="true"></i> Show Map</a>
+
+                        </li>
+
+                    
+                    
+                </ul>
+
+            </div>
+
+        
+    </div>
+
+
+
+</div>
+
+
+
+
+
+
+<div class="col-md-4 margin-bottom-class grid_view_s4 loop-grid-clearfix" data-title="Arabica Pizza" data-postid="5859"   data-lattitue="17.11653259946328" data-longitute="-61.84060012446173" data-posturl="https://checkthemenus.com/listing/arabica-pizza/">
+
+
+
+    <div class="lp-listing">
+
+
+
+        <div class="lp-listing-top">
+
+
+
+            <a href="#" data-post-id="5859" data-post-type="list" class="lp-listing-favrt add-to-fav-v2">
+
+
+
+                <i class="fa fa-heart-o" aria-hidden="true"></i>
+
+
+
+            </a>
+
+
+
+
+
+
+
+            <span class="cat-icon" style="display:none;"><img decoding="async" class="icon icons8-Food" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAADfUlEQVRoge2ZIVDjQBSGTyAqKioqKhAVFQgEAoFAVCAQiAoEAoFAIE6cQCAqOnMCgUAgKpEIBOLECQSiouIE4kQFAlFRgUAgEBXfifyZ2wvJZneTwDHTnck03ex7+7683fdet1++LNqiLdqnaUANWAcOgIGufWCjDOVNoFmCnbY51oAL4ImoPQJ3uibACzAuBASMgHvgW4m2x7oPgV8y/g7YA2op45rAEJgDOyETHQHPmnBeFgywqjf8ApwBK45yp8A0DdYm1BTEib7vlgED7AjgDmh7ytaAV6DrI7QHzEz6ojBAT/KnwFKgjnH8cl0FzoCfKf1BMEBbHj71kUvRcwkMfAR+AMOMZ94wChqjUE8YerxBfgN9y3NnGKCjyLTmbEC2rhFw7CNwneURY4wTDNAHHpwnt+t69grBwDFw7zAuF0bL4dJ58mw924pa7gka2NJyyBXKgwG+A7ceNmfNcw1c+QrViMoD6/IyxmfCKKE+FtnoymuvwHaI8IZPWZAFAzRkRM/biL86joFpqHycT6ZAy3H8GxigLo/cBNrQUHJ2T4QpSmoKeZMQGEGMZIhTTZWib6j53WusDEX1AjAPBSGOpKcbIp+msAhMUOiVR+fAYYi8TXERmPNEf0v55U0UApaBGwWIciGMSQrDCGKiIDLX/aWukfLXhBJKmiph4o07kp6WQmsMcgZsVgqQMKwIzAyoV22jcwuE6RH9QjzPH/2OTUvj1RNm87+CSSS78aeESWZs12VGVPzFBxofC5OESPRbl5lA9o3vHwNjgajpc1XPp0RHPo+Cu8Yo44lOFwcfApMFoWcjQcTJbkx0dnugSDUzYTRu3ZB/HxiLJ5aJKuQlA2KUzBPaR//AqL+HDjkqh8nxxBDo2iBsMJJrGWOqgbF4ooOOPF0gbDDq7wNHlcDkeOIr0TmuM4QNRtFsyQga5cDkeKKre28IG4z6r1BpXxgmxxNbRMVfMIQNxvhsy0PhMFKc5ol4DReGsMGo/yae34DxOiqND+a6if5O6J4IhdGzrjyzS5RY265K+8DE+L4MXOi+dIg8GO2Zhu6fgF1XhcdE5UW8Vus45omqYIznz7ge8hH9PTyP94MxQaUQiblm2iMdo3+gfdLwUXYimLjwA7itGsKYf4Xon+S5gCYU+Ed3XW/hHNirwN68+WtEBedQdnTypRZt0RYtq/0BT5ivO4NOzvMAAAAASUVORK5CYII=" alt="cat-icon"></span>
+
+
+                            <a href="https://checkthemenus.com/listing-category/restaurant/" class="lp-listing-cat simptip-position-top simptip-movable" data-tooltip="Restaurant"><img decoding="async" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAADfUlEQVRoge2ZIVDjQBSGTyAqKioqKhAVFQgEAoFAVCAQiAoEAoFAIE6cQCAqOnMCgUAgKpEIBOLECQSiouIE4kQFAlFRgUAgEBXfifyZ2wvJZneTwDHTnck03ex7+7683fdet1++LNqiLdqnaUANWAcOgIGufWCjDOVNoFmCnbY51oAL4ImoPQJ3uibACzAuBASMgHvgW4m2x7oPgV8y/g7YA2op45rAEJgDOyETHQHPmnBeFgywqjf8ApwBK45yp8A0DdYm1BTEib7vlgED7AjgDmh7ytaAV6DrI7QHzEz6ojBAT/KnwFKgjnH8cl0FzoCfKf1BMEBbHj71kUvRcwkMfAR+AMOMZ94wChqjUE8YerxBfgN9y3NnGKCjyLTmbEC2rhFw7CNwneURY4wTDNAHHpwnt+t69grBwDFw7zAuF0bL4dJ58mw924pa7gka2NJyyBXKgwG+A7ceNmfNcw1c+QrViMoD6/IyxmfCKKE+FtnoymuvwHaI8IZPWZAFAzRkRM/biL86joFpqHycT6ZAy3H8GxigLo/cBNrQUHJ2T4QpSmoKeZMQGEGMZIhTTZWib6j53WusDEX1AjAPBSGOpKcbIp+msAhMUOiVR+fAYYi8TXERmPNEf0v55U0UApaBGwWIciGMSQrDCGKiIDLX/aWukfLXhBJKmiph4o07kp6WQmsMcgZsVgqQMKwIzAyoV22jcwuE6RH9QjzPH/2OTUvj1RNm87+CSSS78aeESWZs12VGVPzFBxofC5OESPRbl5lA9o3vHwNjgajpc1XPp0RHPo+Cu8Yo44lOFwcfApMFoWcjQcTJbkx0dnugSDUzYTRu3ZB/HxiLJ5aJKuQlA2KUzBPaR//AqL+HDjkqh8nxxBDo2iBsMJJrGWOqgbF4ooOOPF0gbDDq7wNHlcDkeOIr0TmuM4QNRtFsyQga5cDkeKKre28IG4z6r1BpXxgmxxNbRMVfMIQNxvhsy0PhMFKc5ol4DReGsMGo/yae34DxOiqND+a6if5O6J4IhdGzrjyzS5RY265K+8DE+L4MXOi+dIg8GO2Zhu6fgF1XhcdE5UW8Vus45omqYIznz7ge8hH9PTyP94MxQaUQiblm2iMdo3+gfdLwUXYimLjwA7itGsKYf4Xon+S5gCYU+Ed3XW/hHNirwN68+WtEBedQdnTypRZt0RYtq/0BT5ivO4NOzvMAAAAASUVORK5CYII=" alt="Restaurant"></a>
+
+
+
+                        
+
+
+                    
+
+
+            
+
+
+            <div class="clearfix lp-listing-discount-outer">
+
+
+
+                
+                
+
+
+
+
+            </div>
+
+
+
+            <div class="lp-listing-top-thumb">
+
+
+
+                <a href="https://checkthemenus.com/listing/arabica-pizza/"><img decoding="async" src="https://checkthemenus.com/wp-content/uploads/2026/04/487735456_122144458604527776_4172492841956669011_n-372x240.jpg" alt="Arabica Pizza"></a>
+
+
+
+            </div>
+
+
+
+        </div>
+
+
+
+        <div class="lp-listing-bottom">
+
+
+
+            
+            <span class="cat-icon" style="display:none;"><img decoding="async" class="icon icons8-Food" src="data:image/png;base64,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" alt="cat-icon"></span>
+                            <a href="https://checkthemenus.com/listing-category/restaurant/" class="lp-listing-cat">Restaurant</a>
+
+                        
+                    
+            
+            
+            <a title="Open Now" class="lp-open-timing li-listing-clock-outer li-listing-clock green-tooltip status-green "><i class="fa fa-clock-o" aria-hidden="true"></i> Open Now</a>
+            <div class="clearfix"></div>
+
+            <h4> <a href="https://checkthemenus.com/listing/arabica-pizza/">Arabica Pizza </a></h4>
+
+
+
+            <div class="lp-listing-cats">
+
+
+
+                
+
+
+                        <a href="https://checkthemenus.com/list-tags/all-american-pizza/">
+
+
+
+                            all american pizza,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/bbq-wings/">
+
+
+
+                            bbq wings,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/beef-burger/">
+
+
+
+                            beef burger,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/burger/">
+
+
+
+                            burger,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/burgers/">
+
+
+
+                            Burgers,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/cheese-pizza/">
+
+
+
+                            cheese pizza,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/chicken/">
+
+
+
+                            Chicken,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/chicken-nuggets/">
+
+
+
+                            chicken nuggets,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/chicken-pasta/">
+
+
+
+                            chicken pasta,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/chicken-pizza/">
+
+
+
+                            chicken pizza,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/chicken-shawarma/">
+
+
+
+                            chicken shawarma,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/chicken-tedners/">
+
+
+
+                            chicken tedners,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/crispy/">
+
+
+
+                            crispy,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/fish/">
+
+
+
+                            Fish,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/fish-burger/">
+
+
+
+                            fish burger,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/grilled-chicken/">
+
+
+
+                            grilled chicken,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/lamb/">
+
+
+
+                            lamb,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/lamb-burger/">
+
+
+
+                            lamb burger,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/lamb-pizza/">
+
+
+
+                            lamb pizza,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/loaded-fries/">
+
+
+
+                            loaded fries,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/mexican-pizza/">
+
+
+
+                            mexican pizza,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/pasta/">
+
+
+
+                            Pasta,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/pepperoni/">
+
+
+
+                            pepperoni,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/pepperoni-pizza/">
+
+
+
+                            pepperoni pizza,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/pizza/">
+
+
+
+                            Pizza,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/shawarma/">
+
+
+
+                            shawarma,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/shrimp-burger/">
+
+
+
+                            shrimp burger,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/shrimp-pasta/">
+
+
+
+                            shrimp pasta,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/shrimp-pizza/">
+
+
+
+                            shrimp pizza,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/wings/">
+
+
+
+                            wings
+
+
+                        </a>
+
+
+
+                        
+
+
+
+
+
+
+            </div>
+
+
+
+            <div class="lp-listing-stars">
+
+
+
+                
+                    <span class="lp-ann-btn lp-no-review-btn">Be the first to review!</span>
+
+                    
+
+
+            </div>
+
+
+
+            <div class="lp-listing-location"><i class="fa fa-map-marker" aria-hidden="true"></i> <a href="https://checkthemenus.com/location/antigua-barbuda/">Restaurants</a></div>
+
+
+            <div class="clearfix"></div>
+
+
+
+            
+
+
+        </div>
+
+        
+            <div class="lp-new-grid-bottom-button">
+
+                <ul class="clearfix">
+
+
+
+                    
+                        <li onclick="myFuction(this)" class="show-number-wrap hereIam" style="">
+
+                            <p><i class="fa fa-phone" aria-hidden="true"></i> <span class="show-number">call</span><a href="tel:2687174247" class="grind-number">2687174247</a></p>
+
+                        </li>
+
+                    
+                    
+                        <li style="">
+
+                            <a href="" data-lid="5859" data-lat="17.11653259946328" data-lng="-61.84060012446173" class="show-loop-map-popup"><i class="fa fa-map-pin" aria-hidden="true"></i> Show Map</a>
+
+                        </li>
+
+                    
+                    
+                </ul>
+
+            </div>
+
+        
+    </div>
+
+
+
+</div>
+
+
+
+<div class="clearfix"></div>
+
+
+<div class="col-md-4 margin-bottom-class grid_view_s4 loop-grid-clearfix" data-title="TD Coffee House Cafe" data-postid="5619"   data-lattitue="17.107861836471297" data-longitute="-61.83564588220924" data-posturl="https://checkthemenus.com/listing/td-coffee-house-cafe/">
+
+
+
+    <div class="lp-listing">
+
+
+
+        <div class="lp-listing-top">
+
+
+
+            <a href="#" data-post-id="5619" data-post-type="list" class="lp-listing-favrt add-to-fav-v2">
+
+
+
+                <i class="fa fa-heart-o" aria-hidden="true"></i>
+
+
+
+            </a>
+
+
+
+
+
+
+
+            <span class="cat-icon" style="display:none;"><img decoding="async" class="icon icons8-Food" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAADfUlEQVRoge2ZIVDjQBSGTyAqKioqKhAVFQgEAoFAVCAQiAoEAoFAIE6cQCAqOnMCgUAgKpEIBOLECQSiouIE4kQFAlFRgUAgEBXfifyZ2wvJZneTwDHTnck03ex7+7683fdet1++LNqiLdqnaUANWAcOgIGufWCjDOVNoFmCnbY51oAL4ImoPQJ3uibACzAuBASMgHvgW4m2x7oPgV8y/g7YA2op45rAEJgDOyETHQHPmnBeFgywqjf8ApwBK45yp8A0DdYm1BTEib7vlgED7AjgDmh7ytaAV6DrI7QHzEz6ojBAT/KnwFKgjnH8cl0FzoCfKf1BMEBbHj71kUvRcwkMfAR+AMOMZ94wChqjUE8YerxBfgN9y3NnGKCjyLTmbEC2rhFw7CNwneURY4wTDNAHHpwnt+t69grBwDFw7zAuF0bL4dJ58mw924pa7gka2NJyyBXKgwG+A7ceNmfNcw1c+QrViMoD6/IyxmfCKKE+FtnoymuvwHaI8IZPWZAFAzRkRM/biL86joFpqHycT6ZAy3H8GxigLo/cBNrQUHJ2T4QpSmoKeZMQGEGMZIhTTZWib6j53WusDEX1AjAPBSGOpKcbIp+msAhMUOiVR+fAYYi8TXERmPNEf0v55U0UApaBGwWIciGMSQrDCGKiIDLX/aWukfLXhBJKmiph4o07kp6WQmsMcgZsVgqQMKwIzAyoV22jcwuE6RH9QjzPH/2OTUvj1RNm87+CSSS78aeESWZs12VGVPzFBxofC5OESPRbl5lA9o3vHwNjgajpc1XPp0RHPo+Cu8Yo44lOFwcfApMFoWcjQcTJbkx0dnugSDUzYTRu3ZB/HxiLJ5aJKuQlA2KUzBPaR//AqL+HDjkqh8nxxBDo2iBsMJJrGWOqgbF4ooOOPF0gbDDq7wNHlcDkeOIr0TmuM4QNRtFsyQga5cDkeKKre28IG4z6r1BpXxgmxxNbRMVfMIQNxvhsy0PhMFKc5ol4DReGsMGo/yae34DxOiqND+a6if5O6J4IhdGzrjyzS5RY265K+8DE+L4MXOi+dIg8GO2Zhu6fgF1XhcdE5UW8Vus45omqYIznz7ge8hH9PTyP94MxQaUQiblm2iMdo3+gfdLwUXYimLjwA7itGsKYf4Xon+S5gCYU+Ed3XW/hHNirwN68+WtEBedQdnTypRZt0RYtq/0BT5ivO4NOzvMAAAAASUVORK5CYII=" alt="cat-icon"></span>
+
+
+                            <a href="https://checkthemenus.com/listing-category/restaurant/" class="lp-listing-cat simptip-position-top simptip-movable" data-tooltip="Restaurant"><img decoding="async" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAADfUlEQVRoge2ZIVDjQBSGTyAqKioqKhAVFQgEAoFAVCAQiAoEAoFAIE6cQCAqOnMCgUAgKpEIBOLECQSiouIE4kQFAlFRgUAgEBXfifyZ2wvJZneTwDHTnck03ex7+7683fdet1++LNqiLdqnaUANWAcOgIGufWCjDOVNoFmCnbY51oAL4ImoPQJ3uibACzAuBASMgHvgW4m2x7oPgV8y/g7YA2op45rAEJgDOyETHQHPmnBeFgywqjf8ApwBK45yp8A0DdYm1BTEib7vlgED7AjgDmh7ytaAV6DrI7QHzEz6ojBAT/KnwFKgjnH8cl0FzoCfKf1BMEBbHj71kUvRcwkMfAR+AMOMZ94wChqjUE8YerxBfgN9y3NnGKCjyLTmbEC2rhFw7CNwneURY4wTDNAHHpwnt+t69grBwDFw7zAuF0bL4dJ58mw924pa7gka2NJyyBXKgwG+A7ceNmfNcw1c+QrViMoD6/IyxmfCKKE+FtnoymuvwHaI8IZPWZAFAzRkRM/biL86joFpqHycT6ZAy3H8GxigLo/cBNrQUHJ2T4QpSmoKeZMQGEGMZIhTTZWib6j53WusDEX1AjAPBSGOpKcbIp+msAhMUOiVR+fAYYi8TXERmPNEf0v55U0UApaBGwWIciGMSQrDCGKiIDLX/aWukfLXhBJKmiph4o07kp6WQmsMcgZsVgqQMKwIzAyoV22jcwuE6RH9QjzPH/2OTUvj1RNm87+CSSS78aeESWZs12VGVPzFBxofC5OESPRbl5lA9o3vHwNjgajpc1XPp0RHPo+Cu8Yo44lOFwcfApMFoWcjQcTJbkx0dnugSDUzYTRu3ZB/HxiLJ5aJKuQlA2KUzBPaR//AqL+HDjkqh8nxxBDo2iBsMJJrGWOqgbF4ooOOPF0gbDDq7wNHlcDkeOIr0TmuM4QNRtFsyQga5cDkeKKre28IG4z6r1BpXxgmxxNbRMVfMIQNxvhsy0PhMFKc5ol4DReGsMGo/yae34DxOiqND+a6if5O6J4IhdGzrjyzS5RY265K+8DE+L4MXOi+dIg8GO2Zhu6fgF1XhcdE5UW8Vus45omqYIznz7ge8hH9PTyP94MxQaUQiblm2iMdo3+gfdLwUXYimLjwA7itGsKYf4Xon+S5gCYU+Ed3XW/hHNirwN68+WtEBedQdnTypRZt0RYtq/0BT5ivO4NOzvMAAAAASUVORK5CYII=" alt="Restaurant"></a>
+
+
+
+                        
+
+
+                    
+
+
+            
+
+
+            <div class="clearfix lp-listing-discount-outer">
+
+
+
+                
+                
+
+
+
+
+            </div>
+
+
+
+            <div class="lp-listing-top-thumb">
+
+
+
+                <a href="https://checkthemenus.com/listing/td-coffee-house-cafe/"><img decoding="async" src="https://checkthemenus.com/wp-content/uploads/2026/03/PHOTO-2026-03-14-18-34-00-372x240.jpg" alt="TD Coffee House Cafe"></a>
+
+
+
+            </div>
+
+
+
+        </div>
+
+
+
+        <div class="lp-listing-bottom">
+
+
+
+            
+            <span class="cat-icon" style="display:none;"><img decoding="async" class="icon icons8-Food" src="data:image/png;base64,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" alt="cat-icon"></span>
+                            <a href="https://checkthemenus.com/listing-category/restaurant/" class="lp-listing-cat">Restaurant</a>
+
+                        
+                    
+            
+            
+            <a title="Open Now" class="lp-open-timing li-listing-clock-outer li-listing-clock green-tooltip status-green "><i class="fa fa-clock-o" aria-hidden="true"></i> Open Now</a>
+            <div class="clearfix"></div>
+
+            <h4> <a href="https://checkthemenus.com/listing/td-coffee-house-cafe/">TD Coffee House Cafe </a></h4>
+
+
+
+            <div class="lp-listing-cats">
+
+
+
+                
+
+
+                        <a href="https://checkthemenus.com/list-tags/burger/">
+
+
+
+                            burger,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/iced-coffee/">
+
+
+
+                            iced coffee,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/milkshake/">
+
+
+
+                            milkshake,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/pasta/">
+
+
+
+                            Pasta,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/pizza/">
+
+
+
+                            Pizza,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/sandwich/">
+
+
+
+                            sandwich,
+
+
+                        </a>
+
+
+
+                        
+
+
+                        <a href="https://checkthemenus.com/list-tags/shawarma/">
+
+
+
+                            shawarma
+
+
+                        </a>
+
+
+
+                        
+
+
+
+
+
+
+            </div>
+
+
+
+            <div class="lp-listing-stars">
+
+
+
+                
+                    <span class="lp-ann-btn lp-no-review-btn">Be the first to review!</span>
+
+                    
+
+
+            </div>
+
+
+
+            <div class="lp-listing-location"><i class="fa fa-map-marker" aria-hidden="true"></i> <a href="https://checkthemenus.com/location/antigua-barbuda/">Restaurants</a></div>
+
+
+            <div class="clearfix"></div>
+
+
+
+            
+
+
+        </div>
+
+        
+            <div class="lp-new-grid-bottom-button">
+
+                <ul class="clearfix">
+
+
+
+                    
+                        <li onclick="myFuction(this)" class="show-number-wrap hereIam" style="">
+
+                            <p><i class="fa fa-phone" aria-hidden="true"></i> <span class="show-number">call</span><a href="tel:+12684611637" class="grind-number">+12684611637</a></p>
+
+                        </li>
+
+                    
+                    
+                        <li style="">
+
+                            <a href="" data-lid="5619" data-lat="17.107861836471297" data-lng="-61.83564588220924" class="show-loop-map-popup"><i class="fa fa-map-pin" aria-hidden="true"></i> Show Map</a>
+
+                        </li>
+
+                    
+                    
+                        <li style="">
+
+                            <a href="https://checkthemenus.com/listing/td-coffee-house-cafe//#lp-listing-menuu-wrap"><i class="fa fa-cutlery" aria-hidden="true"></i> View Menu</a>
+
+                        </li>
+
+                    
+                </ul>
+
+            </div>
+
+        
+    </div>
+
+
+
+</div>
+
+
+
+
+
+
+<div class="col-md-4 margin-bottom-class grid_view_s4 loop-grid-clearfix" data-title="Supa View Restaurant" data-postid="5410"   data-lattitue="17.109807571823307" data-longitute="-61.85016099200608" data-posturl="https://checkthemenus.com/listing/supa-view-restaurant/">
+
+
+
+    <div class="lp-listing">
+
+
+
+        <div class="lp-listing-top">
+
+
+
+            <a href="#" data-post-id="5410" data-post-type="list" class="lp-listing-favrt add-to-fav-v2">
+
+
+
+                <i class="fa fa-heart-o" aria-hidden="true"></i>
+
+
+
+            </a>
+
+
+
+
+
+
+
+            <span class="cat-icon" style="display:none;"><img decoding="async" class="icon icons8-Food" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAADfUlEQVRoge2ZIVDjQBSGTyAqKioqKhAVFQgEAoFAVCAQiAoEAoFAIE6cQCAqOnMCgUAgKpEIBOLECQSiouIE4kQFAlFRgUAgEBXfifyZ2wvJZneTwDHTnck03ex7+7683fdet1++LNqiLdqnaUANWAcOgIGufWCjDOVNoFmCnbY51oAL4ImoPQJ3uibACzAuBASMgHvgW4m2x7oPgV8y/g7YA2op45rAEJgDOyETHQHPmnBeFgywqjf8ApwBK45yp8A0DdYm1BTEib7vlgED7AjgDmh7ytaAV6DrI7QHzEz6ojBAT/KnwFKgjnH8cl0FzoCfKf1BMEBbHj71kUvRcwkMfAR+AMOMZ94wChqjUE8YerxBfgN9y3NnGKCjyLTmbEC2rhFw7CNwneURY4wTDNAHHpwnt+t69grBwDFw7zAuF0bL4dJ58mw924pa7gka2NJyyBXKgwG+A7ceNmfNcw1c+QrViMoD6/IyxmfCKKE+FtnoymuvwHaI8IZPWZAFAzRkRM/biL86joFpqHycT6ZAy3H8GxigLo/cBNrQUHJ2T4QpSmoKeZMQGEGMZIhTTZWib6j53WusDEX1AjAPBSGOpKcbIp+msAhMUOiVR+fAYYi8TXERmPNEf0v55U0UApaBGwWIciGMSQrDCGKiIDLX/aWukfLXhBJKmiph4o07kp6WQmsMcgZsVgqQMKwIzAyoV22jcwuE6RH9QjzPH/2OTUvj1RNm87+CSSS78aeESWZs12VGVPzFBxofC5OESPRbl5lA9o3vHwNjgajpc1XPp0RHPo+Cu8Yo44lOFwcfApMFoWcjQcTJbkx0dnugSDUzYTRu3ZB/HxiLJ5aJKuQlA2KUzBPaR//AqL+HDjkqh8nxxBDo2iBsMJJrGWOqgbF4ooOOPF0gbDDq7wNHlcDkeOIr0TmuM4QNRtFsyQga5cDkeKKre28IG4z6r1BpXxgmxxNbRMVfMIQNxvhsy0PhMFKc5ol4DReGsMGo/yae34DxOiqND+a6if5O6J4IhdGzrjyzS5RY265K+8DE+L4MXOi+dIg8GO2Zhu6fgF1XhcdE5UW8Vus45omqYIznz7ge8hH9PTyP94MxQaUQiblm2iMdo3+gfdLwUXYimLjwA7itGsKYf4Xon+S5gCYU+Ed3XW/hHNirwN68+WtEBedQdnTypRZt0RYtq/0BT5ivO4NOzvMAAAAASUVORK5CYII=" alt="cat-icon"></span>
+
+
+                            <a href="https://checkthemenus.com/listing-category/restaurant/" class="lp-listing-cat simptip-position-top simptip-movable" data-tooltip="Restaurant"><img decoding="async" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAADfUlEQVRoge2ZIVDjQBSGTyAqKioqKhAVFQgEAoFAVCAQiAoEAoFAIE6cQCAqOnMCgUAgKpEIBOLECQSiouIE4kQFAlFRgUAgEBXfifyZ2wvJZneTwDHTnck03ex7+7683fdet1++LNqiLdqnaUANWAcOgIGufWCjDOVNoFmCnbY51oAL4ImoPQJ3uibACzAuBASMgHvgW4m2x7oPgV8y/g7YA2op45rAEJgDOyETHQHPmnBeFgywqjf8ApwBK45yp8A0DdYm1BTEib7vlgED7AjgDmh7ytaAV6DrI7QHzEz6ojBAT/KnwFKgjnH8cl0FzoCfKf1BMEBbHj71kUvRcwkMfAR+AMOMZ94wChqjUE8YerxBfgN9y3NnGKCjyLTmbEC2rhFw7CNwneURY4wTDNAHHpwnt+t69grBwDFw7zAuF0bL4dJ58mw924pa7gka2NJyyBXKgwG+A7ceNmfNcw1c+QrViMoD6/IyxmfCKKE+FtnoymuvwHaI8IZPWZAFAzRkRM/biL86joFpqHycT6ZAy3H8GxigLo/cBNrQUHJ2T4QpSmoKeZMQGEGMZIhTTZWib6j53WusDEX1AjAPBSGOpKcbIp+msAhMUOiVR+fAYYi8TXERmPNEf0v55U0UApaBGwWIciGMSQrDCGKiIDLX/aWukfLXhBJKmiph4o07kp6WQmsMcgZsVgqQMKwIzAyoV22jcwuE6RH9QjzPH/2OTUvj1RNm87+CSSS78aeESWZs12VGVPzFBxofC5OESPRbl5lA9o3vHwNjgajpc1XPp0RHPo+Cu8Yo44lOFwcfApMFoWcjQcTJbkx0dnugSDUzYTRu3ZB/HxiLJ5aJKuQlA2KUzBPaR//AqL+HDjkqh8nxxBDo2iBsMJJrGWOqgbF4ooOOPF0gbDDq7wNHlcDkeOIr0TmuM4QNRtFsyQga5cDkeKKre28IG4z6r1BpXxgmxxNbRMVfMIQNxvhsy0PhMFKc5ol4DReGsMGo/yae34DxOiqND+a6if5O6J4IhdGzrjyzS5RY265K+8DE+L4MXOi+dIg8GO2Zhu6fgF1XhcdE5UW8Vus45omqYIznz7ge8hH9PTyP94MxQaUQiblm2iMdo3+gfdLwUXYimLjwA7itGsKYf4Xon+S5gCYU+Ed3XW/hHNirwN68+WtEBedQdnTypRZt0RYtq/0BT5ivO4NOzvMAAAAASUVORK5CYII=" alt="Restaurant"></a>
+
+
+
+                        
+
+
+                    
+
+
+            
+
+
+            <div class="clearfix lp-listing-discount-outer">
+
+
+
+                
+                
+
+
+
+
+            </div>
+
+
+
+            <div class="lp-listing-top-thumb">
+
+
+
+                <a href="https://checkthemenus.com/listing/supa-view-restaurant/"><img decoding="async" src="https://checkthemenus.com/wp-content/uploads/2026/02/301967159_142779218443066_9129584562832265625_n-372x240.png" alt="Supa View Restaurant"></a>
+
+
+
+            </div>
+
+
+
+        </div>
+
+
+
+        <div class="lp-listing-bottom">
+
+
+
+            
+            <span class="cat-icon" style="display:none;"><img decoding="async" class="icon icons8-Food" src="data:image/png;base64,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" alt="cat-icon"></span>
+                            <a href="https://checkthemenus.com/listing-category/restaurant/" class="lp-listing-cat">Restaurant</a>
+
+                        
+                    
+            
+            
+            <a title="Open Now" class="lp-open-timing li-listing-clock-outer li-listing-clock green-tooltip status-green "><i class="fa fa-clock-o" aria-hidden="true"></i> Open Now</a>
+            <div class="clearfix"></div>
+
+            <h4> <a href="https://checkthemenus.com/listing/supa-view-restaurant/">Supa View Restaurant </a></h4>
+
+
+
+            <div class="lp-listing-cats">
+
+
+
+                <a href=""></a>
+
+
+
+
+
+
+            </div>
+
+
+
+            <div class="lp-listing-stars">
+
+
+
+                
+                    <span class="lp-ann-btn lp-no-review-btn">Be the first to review!</span>
+
+                    
+
+
+            </div>
+
+
+
+            <div class="lp-listing-location"><i class="fa fa-map-marker" aria-hidden="true"></i> <a href="https://checkthemenus.com/location/antigua-barbuda/">Restaurants</a></div>
+
+
+            <div class="clearfix"></div>
+
+
+
+            
+
+
+        </div>
+
+        
+            <div class="lp-new-grid-bottom-button">
+
+                <ul class="clearfix">
+
+
+
+                    
+                        <li onclick="myFuction(this)" class="show-number-wrap hereIam" style="">
+
+                            <p><i class="fa fa-phone" aria-hidden="true"></i> <span class="show-number">call</span><a href="tel:+12687743580" class="grind-number">+12687743580</a></p>
+
+                        </li>
+
+                    
+                    
+                        <li style="">
+
+                            <a href="" data-lid="5410" data-lat="17.109807571823307" data-lng="-61.85016099200608" class="show-loop-map-popup"><i class="fa fa-map-pin" aria-hidden="true"></i> Show Map</a>
+
+                        </li>
+
+                    
+                    
+                </ul>
+
+            </div>
+
+        
+    </div>
+
+
+
+</div>
+
+
+
+
+
+
+<div class="col-md-4 margin-bottom-class grid_view_s4 loop-grid-clearfix" data-title="You &amp; Me Cafe" data-postid="5376"   data-lattitue="17.016119110089758" data-longitute="-61.76907723755378" data-posturl="https://checkthemenus.com/listing/you-me-cafe/">
+
+
+
+    <div class="lp-listing">
+
+
+
+        <div class="lp-listing-top">
+
+
+
+            <a href="#" data-post-id="5376" data-post-type="list" class="lp-listing-favrt add-to-fav-v2">
+
+
+
+                <i class="fa fa-heart-o" aria-hidden="true"></i>
+
+
+
+            </a>
+
+
+
+
+
+
+
+            <span class="cat-icon" style="display:none;"><img decoding="async" class="icon icons8-Food" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAADfUlEQVRoge2ZIVDjQBSGTyAqKioqKhAVFQgEAoFAVCAQiAoEAoFAIE6cQCAqOnMCgUAgKpEIBOLECQSiouIE4kQFAlFRgUAgEBXfifyZ2wvJZneTwDHTnck03ex7+7683fdet1++LNqiLdqnaUANWAcOgIGufWCjDOVNoFmCnbY51oAL4ImoPQJ3uibACzAuBASMgHvgW4m2x7oPgV8y/g7YA2op45rAEJgDOyETHQHPmnBeFgywqjf8ApwBK45yp8A0DdYm1BTEib7vlgED7AjgDmh7ytaAV6DrI7QHzEz6ojBAT/KnwFKgjnH8cl0FzoCfKf1BMEBbHj71kUvRcwkMfAR+AMOMZ94wChqjUE8YerxBfgN9y3NnGKCjyLTmbEC2rhFw7CNwneURY4wTDNAHHpwnt+t69grBwDFw7zAuF0bL4dJ58mw924pa7gka2NJyyBXKgwG+A7ceNmfNcw1c+QrViMoD6/IyxmfCKKE+FtnoymuvwHaI8IZPWZAFAzRkRM/biL86joFpqHycT6ZAy3H8GxigLo/cBNrQUHJ2T4QpSmoKeZMQGEGMZIhTTZWib6j53WusDEX1AjAPBSGOpKcbIp+msAhMUOiVR+fAYYi8TXERmPNEf0v55U0UApaBGwWIciGMSQrDCGKiIDLX/aWukfLXhBJKmiph4o07kp6WQmsMcgZsVgqQMKwIzAyoV22jcwuE6RH9QjzPH/2OTUvj1RNm87+CSSS78aeESWZs12VGVPzFBxofC5OESPRbl5lA9o3vHwNjgajpc1XPp0RHPo+Cu8Yo44lOFwcfApMFoWcjQcTJbkx0dnugSDUzYTRu3ZB/HxiLJ5aJKuQlA2KUzBPaR//AqL+HDjkqh8nxxBDo2iBsMJJrGWOqgbF4ooOOPF0gbDDq7wNHlcDkeOIr0TmuM4QNRtFsyQga5cDkeKKre28IG4z6r1BpXxgmxxNbRMVfMIQNxvhsy0PhMFKc5ol4DReGsMGo/yae34DxOiqND+a6if5O6J4IhdGzrjyzS5RY265K+8DE+L4MXOi+dIg8GO2Zhu6fgF1XhcdE5UW8Vus45omqYIznz7ge8hH9PTyP94MxQaUQiblm2iMdo3+gfdLwUXYimLjwA7itGsKYf4Xon+S5gCYU+Ed3XW/hHNirwN68+WtEBedQdnTypRZt0RYtq/0BT5ivO4NOzvMAAAAASUVORK5CYII=" alt="cat-icon"></span>
+
+
+                            <a href="https://checkthemenus.com/listing-category/restaurant/" class="lp-listing-cat simptip-position-top simptip-movable" data-tooltip="Restaurant"><img decoding="async" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAADfUlEQVRoge2ZIVDjQBSGTyAqKioqKhAVFQgEAoFAVCAQiAoEAoFAIE6cQCAqOnMCgUAgKpEIBOLECQSiouIE4kQFAlFRgUAgEBXfifyZ2wvJZneTwDHTnck03ex7+7683fdet1++LNqiLdqnaUANWAcOgIGufWCjDOVNoFmCnbY51oAL4ImoPQJ3uibACzAuBASMgHvgW4m2x7oPgV8y/g7YA2op45rAEJgDOyETHQHPmnBeFgywqjf8ApwBK45yp8A0DdYm1BTEib7vlgED7AjgDmh7ytaAV6DrI7QHzEz6ojBAT/KnwFKgjnH8cl0FzoCfKf1BMEBbHj71kUvRcwkMfAR+AMOMZ94wChqjUE8YerxBfgN9y3NnGKCjyLTmbEC2rhFw7CNwneURY4wTDNAHHpwnt+t69grBwDFw7zAuF0bL4dJ58mw924pa7gka2NJyyBXKgwG+A7ceNmfNcw1c+QrViMoD6/IyxmfCKKE+FtnoymuvwHaI8IZPWZAFAzRkRM/biL86joFpqHycT6ZAy3H8GxigLo/cBNrQUHJ2T4QpSmoKeZMQGEGMZIhTTZWib6j53WusDEX1AjAPBSGOpKcbIp+msAhMUOiVR+fAYYi8TXERmPNEf0v55U0UApaBGwWIciGMSQrDCGKiIDLX/aWukfLXhBJKmiph4o07kp6WQmsMcgZsVgqQMKwIzAyoV22jcwuE6RH9QjzPH/2OTUvj1RNm87+CSSS78aeESWZs12VGVPzFBxofC5OESPRbl5lA9o3vHwNjgajpc1XPp0RHPo+Cu8Yo44lOFwcfApMFoWcjQcTJbkx0dnugSDUzYTRu3ZB/HxiLJ5aJKuQlA2KUzBPaR//AqL+HDjkqh8nxxBDo2iBsMJJrGWOqgbF4ooOOPF0gbDDq7wNHlcDkeOIr0TmuM4QNRtFsyQga5cDkeKKre28IG4z6r1BpXxgmxxNbRMVfMIQNxvhsy0PhMFKc5ol4DReGsMGo/yae34DxOiqND+a6if5O6J4IhdGzrjyzS5RY265K+8DE+L4MXOi+dIg8GO2Zhu6fgF1XhcdE5UW8Vus45omqYIznz7ge8hH9PTyP94MxQaUQiblm2iMdo3+gfdLwUXYimLjwA7itGsKYf4Xon+S5gCYU+Ed3XW/hHNirwN68+WtEBedQdnTypRZt0RYtq/0BT5ivO4NOzvMAAAAASUVORK5CYII=" alt="Restaurant"></a>
+
+
+
+                        
+
+
+                    
+
+
+            
+
+
+            <div class="clearfix lp-listing-discount-outer">
+
+
+
+                
+                
+
+
+
+
+            </div>
+
+
+
+            <div class="lp-listing-top-thumb">
+
+
+
+                <a href="https://checkthemenus.com/listing/you-me-cafe/"><img decoding="async" src="https://checkthemenus.com/wp-content/uploads/2026/02/images.jpg" alt="You &amp; Me Cafe"></a>
+
+
+
+            </div>
+
+
+
+        </div>
+
+
+
+        <div class="lp-listing-bottom">
+
+
+
+            
+            <span class="cat-icon" style="display:none;"><img decoding="async" class="icon icons8-Food" src="data:image/png;base64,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" alt="cat-icon"></span>
+                            <a href="https://checkthemenus.com/listing-category/restaurant/" class="lp-listing-cat">Restaurant</a>
+
+                        
+                    
+            
+            
+            <a title="Closed Now~" class="lp-open-timing li-listing-clock-outer li-listing-clock red-tooltip status-red "><i class="fa fa-clock-o" aria-hidden="true"></i> Closed Now</a>
+            <div class="clearfix"></div>
+
+            <h4> <a href="https://checkthemenus.com/listing/you-me-cafe/">You &amp; Me Cafe </a></h4>
+
+
+
+            <div class="lp-listing-cats">
+
+
+
+                <a href=""></a>
+
+
+
+
+
+
+            </div>
+
+
+
+            <div class="lp-listing-stars">
+
+
+
+                
+
+
+                    <div class="lp-rating-stars-outer">
+
+                        <span class="lp-star-box filled level3"><i class="fa fa-star" aria-hidden="true"></i></span>
+
+
+
+                        <span class="lp-star-box filled level3"><i class="fa fa-star" aria-hidden="true"></i></span>
+
+
+
+                        <span class="lp-star-box "><i class="fa fa-star" aria-hidden="true"></i></span>
+
+
+
+                        <span class="lp-star-box "><i class="fa fa-star" aria-hidden="true"></i></span>
+
+
+
+                        <span class="lp-star-box "><i class="fa fa-star" aria-hidden="true"></i></span>
+
+                    </div>
+
+                    <span class="lp-rating-num">2.0</span>
+
+                    
+
+
+            </div>
+
+
+
+            <div class="lp-listing-location"><i class="fa fa-map-marker" aria-hidden="true"></i> <a href="https://checkthemenus.com/location/antigua-barbuda/">Restaurants</a></div>
+
+
+            <div class="clearfix"></div>
+
+
+
+            
+
+
+        </div>
+
+        
+            <div class="lp-new-grid-bottom-button">
+
+                <ul class="clearfix">
+
+
+
+                    
+                    
+                        <li style="">
+
+                            <a href="" data-lid="5376" data-lat="17.016119110089758" data-lng="-61.76907723755378" class="show-loop-map-popup"><i class="fa fa-map-pin" aria-hidden="true"></i> Show Map</a>
+
+                        </li>
+
+                    
+                    
+                        <li style="">
+
+                            <a href="https://checkthemenus.com/listing/you-me-cafe//#lp-listing-menuu-wrap"><i class="fa fa-cutlery" aria-hidden="true"></i> View Menu</a>
+
+                        </li>
+
+                    
+                </ul>
+
+            </div>
+
+        
+    </div>
+
+
+
+</div>
+
+
+
+<div class="clearfix"></div>        </div>    </div></div><div class="lp-row padding-top-40 padding-bottom-40 clearfix"></div>				</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-a35eea1 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="a35eea1" data-element_type="section" data-e-type="section">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-436cb70" data-id="436cb70" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-06a3553 elementor-view-framed elementor-shape-circle elementor-position-block-start elementor-mobile-position-block-start elementor-widget elementor-widget-icon-box" data-id="06a3553" data-element_type="widget" data-e-type="widget" data-widget_type="icon-box.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-icon-box-wrapper">
+
+						<div class="elementor-icon-box-icon">
+				<span  class="elementor-icon">
+				<svg aria-hidden="true" class="e-font-icon-svg e-fas-book-open" viewBox="0 0 576 512" xmlns="http://www.w3.org/2000/svg"><path d="M542.22 32.05c-54.8 3.11-163.72 14.43-230.96 55.59-4.64 2.84-7.27 7.89-7.27 13.17v363.87c0 11.55 12.63 18.85 23.28 13.49 69.18-34.82 169.23-44.32 218.7-46.92 16.89-.89 30.02-14.43 30.02-30.66V62.75c.01-17.71-15.35-31.74-33.77-30.7zM264.73 87.64C197.5 46.48 88.58 35.17 33.78 32.05 15.36 31.01 0 45.04 0 62.75V400.6c0 16.24 13.13 29.78 30.02 30.66 49.49 2.6 149.59 12.11 218.77 46.95 10.62 5.35 23.21-1.94 23.21-13.46V100.63c0-5.29-2.62-10.14-7.27-12.99z"></path></svg>				</span>
+			</div>
+			
+						<div class="elementor-icon-box-content">
+
+									<h2 class="elementor-icon-box-title">
+						<span  >
+							DISCOVER MENUS						</span>
+					</h2>
+				
+									<p class="elementor-icon-box-description">
+						A Variety of Food Places					</p>
+				
+			</div>
+			
+		</div>
+						</div>
+				</div>
+				<div class="elementor-element elementor-element-5814417 elementor-widget elementor-widget-text-editor" data-id="5814417" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<p style="text-align: center; font-size: 20px; line-height: 1.5; max-width: 1000px; margin: 0 auto; font-family: roboto;">Discover Check The Menus, the go-to platform for digital menu hosting that helps restaurants and food businesses reach customers worldwide. With an easy-to-use setup, Check The Menus lets you showcase your menu online, offering diners a streamlined, engaging experience. Perfect for boosting visibility and making it simple for customers to explore your offerings anytime, anywhere!</p>								</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				</div>
+			 </section>
+            <!--==================================Footer Open=================================-->
+                            <!-- Footer style 1 -->
+                <footer class="text-center footer-style1">
+		<div class="footer-bottom-bar">
+		<div class="container">
+			<div class="row">
+				<div class="col-md-12">
+				 <!-- company info -->
+				<ul class="footer-about-company">
+<li>Copyright © 2024 checkthemenus.com</li><li>St.John's Antigua</li><li>Tel 268-774-6862</li></ul>
+				<!-- social shares -->
+				     
+	<ul class="social-icons footer-social-icons">
+					<li>
+				<a href="#" target="_blank">
+					<img class="icon icons8-facebook" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAAC10lEQVRoQ+1ai3HTQBTc7QAqgFQQqADoAFcAHZBUAFRAUgGkApIKCBUkqYCkA6hgmVXuPGf7ZF0snyTP6GY8ceyT7+17+z7Se0TLkvQBwFsAr8KrbesQn98C8OuS5FXuQK5/KOk9gG8AXg4h4Q5n3AM4JXmZXrsCRJIBnIQNDwDOAFyTtDZGW5LMCrPDsr0IgpyRPI1CLYFIstCfwhdG7P8ntyQZjBXudU6yUXwDJNDpZ/jy9dgW6NJesNBN2LcwzSKQP8EnJmuJjC9Hy9yTPKKkjwC+A3ggOVUHzxpJkh3fPrMwkB8AHGoPxhoRVeIvFwZirjkqTN43MvSy3Jb/1kDUeD25kVO6nG4K3y/lHwNIqBqceK3R1C+vAZj3zlu/S6LnKEBC2HSYLw0qTUTaZvnBgQQQvwA8s7YBOMi4dvqbOK+zt0H6rwNQJ+XHABKDygVJh/ytq5TygwJJKofiXDVVIE/OVVMF4mj0BsA7kn6/XJLsM58BOIptBIGutDA0tVpzVVJZZH3mkIA0IHPW6goIoXJ/VFIpF0t+tG3PtjP6nj8lavUqkaoDiQekVsrxPbdvzbLP06SZKRzrUmtfQEZ39j7cl+QSxeWMC0e/b12DUatLozkJJX0JuaWznJk6kFgJfCVpUAdrkdZK4FCd/Yikb7TGt0iP8PuPpOuwrau6j6Snz5m9yxyPT0nrJsTZIgVWyCqpTwYuPXP2kQJNzT5SoKSNLTO1CrQ2U6tASTO1eilJkh/hH9ds9NRy9qQpejdI660ikNgQbVpvflTpnkVnL2IX0/uaikBiN3oR29OxO1qlIVoDSNIIbZ7wDzIwsG8grQMDwfzpCMcJyfNdqdR6X51puD61aJXkMZM4XrI6whEPXptHMd18QVFTsui+ekcgwQJuS9i5Y+thCcJnt405GUCcwtmXYfb1O55aMmPax5zWblgczWIL2XlmzHWXDJ6tAIhC/QfJdOM+5ZDCYAAAAABJRU5ErkJggg==" alt="facebook">				</a>
+			</li>
+							<li>
+				<a href="#" target="_blank">
+					<img class="icon icons8-tw-footer" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAADKUlEQVRoge2Z0XWrMAyGOwIjMAIbXDZoNkg2aDYIGzQbwAbJBnSDZIOyQbPBdx8s1wKcYMAhfeA/h4emtqRfkmUh3t5WrFix4tkAUuAdOMjzAfx7tV3BALbAhfv4EWLJgIwa2Pj+mQOnRwJmEsiAb2XwDTgDhTxH4NohtFP7EyGgZVQ+RXbBJTYZYCOGATReT7q1KVApY8sHEcx8ijSikZFIWBLViH25RE3jS8k6+zZZD1QqvFHIqEgHk1B7M0zabSRSpSL1KTbWPmU5Jhc1meyBriFDCuvJqTJEToI53D40eqFFojae5bfWoRtpwK+DZhI548et5Wj7q0fAUW2qgXSE8qznselENpi036so03Mw7lD10giTbo3aXIYQUgqPc4komR93ScgCGzpvWZRU09GxhPIAIkUkElp/n4Qs2suCfklrr+vWeDDn4BPTbiRqbWwiFvmjRYlKrzRAaCoe6tZ5MMWhxh30qERCFloPXkYqyOm3FxrVVOM7eoaJSGqclPJyhsIcU2VsDzX5HurIDSLiQ/Seayok9YOI2Fzv5vzd5m5JSJRhqEPANGMAO8xFtgH2y5g5DLELBqqqPuiPF74IuJL/2LmYcmqRLmNeOHClfLhwKNb14OIFgevZbqEbElxPNbn8xgau66jGbMpU5Sr/QvlVaTWugnbI2IlG+hwzB22xr+DN1M3WCxrR2vERttRB1erO5r2HxOJEcJfgbVKKo9oBIZW/4qzgRkDFHCG2FH+/iIS9oJtZ+mlPUuolyeDuDZg5tNACbfWaNRYaoTNRKVXFFJzSfmGqMa+0TyGFeye6PiULJGd9r7XR2nzcFLE9q3oG6A8eohBZjISkU60INDEOIu1RaHwSuK9Jn/S/aRQx8leKySUKCTlcdnxT40b2XTSxCIjeg5J9ZW4vx/0RzhUzfdzPVtLWt+1E+BjFOZKj3Yp0At4j2G11pBIBTeCLGJedR5lvtvuDqSbbsV7D5P+B/jeNhomfKEZBCO3upJw9SyfcJ2X7lLTHpF1UT4lAIKkUc0bOtD8rhOCKifCGP/CW2YIQy+XZ4Uaihfyds0A/tmLFgvgPcxT6AgmLZxoAAAAASUVORK5CYII=" alt="tw-footer">				</a>
+			</li>
+							<li>
+				<a href="#" target="_blank">
+					<img class="icon icons8-instagram" src="data:image/png;base64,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" alt="instagram">				</a>
+			</li>
+												
+	</ul>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- /footer-bottom-bar -->
+</footer>            
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/listingpro/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+        <div class="cwp-alert cwp-js-alert">
+            <h6 class="cwp-alert-heading"></h6>
+            <div class="cwp-alert-content"></div>
+            <button type="button" class="cwp-alert-close">
+                <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"></path>
+                </svg>
+            </button>
+        </div>
+        			<script>
+				( () => {
+					const lazyloadRunObserver = () => {
+						const lazyloadBackgrounds = document.querySelectorAll( `.e-con.e-parent:not(.e-lazyloaded)` );
+						const lazyloadBackgroundObserver = new IntersectionObserver( ( entries ) => {
+							entries.forEach( ( entry ) => {
+								if ( entry.isIntersecting ) {
+									let lazyloadBackground = entry.target;
+									if( lazyloadBackground ) {
+										lazyloadBackground.classList.add( 'e-lazyloaded' );
+									}
+									lazyloadBackgroundObserver.unobserve( entry.target );
+								}
+							});
+						}, { rootMargin: '200px 0px 200px 0px' } );
+						lazyloadBackgrounds.forEach( ( lazyloadBackground ) => {
+							lazyloadBackgroundObserver.observe( lazyloadBackground );
+						} );
+					};
+					const events = [
+						'DOMContentLoaded',
+						'elementor/lazyload/observe',
+					];
+					events.forEach( ( event ) => {
+						document.addEventListener( event, lazyloadRunObserver );
+					} );
+				} )();
+			</script>
+			<link rel='stylesheet' id='header-classic-css' href='https://checkthemenus.com/wp-content/themes/listingpro/assets/css/classic/classic-header.css?ver=7.0.4' media='all' />
+<script id="listingpro-submit-listing-js-extra">
+var ajax_listingpro_submit_object = {"ajaxurl":"https://checkthemenus.com/wp-admin/admin-ajax.php"};
+//# sourceURL=listingpro-submit-listing-js-extra
+</script>
+<script id="listingpro-submit-listing-js" src="https://checkthemenus.com/wp-content/plugins/listingpro-plugin/assets/js/submit-listing.js?ver=7.0.4"></script>
+<script id="lpAutoPlaces-js" src="https://checkthemenus.com/wp-content/plugins/listingpro-plugin/assets/js/auto-places.js?ver=7.0.4"></script>
+<script id="cwp-alert-ui-js-extra">
+var cwp_alert_ui_params = {"ajax_url":"https://checkthemenus.com/wp-admin/admin-ajax.php","admin_url":"https://checkthemenus.com/wp-admin/","nonce":"97eea6ba9b"};
+//# sourceURL=cwp-alert-ui-js-extra
+</script>
+<script id="cwp-alert-ui-js" src="https://checkthemenus.com/wp-content/plugins/cubewp-framework/cube/assets/frontend/js/cubewp-alerts.js?ver=1.1.31"></script>
+<script id="Mapbox-js" src="https://checkthemenus.com/wp-content/themes/listingpro/assets/js/mapbox.js?ver=7.0.4"></script>
+<script id="Mapbox-leaflet-js" src="https://checkthemenus.com/wp-content/themes/listingpro/assets/js/leaflet.markercluster.js?ver=7.0.4"></script>
+<script id="leaflet-google-js" src="https://checkthemenus.com/wp-content/themes/listingpro/assets/js/leafleft-google.js?ver=7.0.4"></script>
+<script id="Chosen-js" src="https://checkthemenus.com/wp-content/themes/listingpro/assets/lib/chosen/chosen.jquery.js?ver=7.0.4"></script>
+<script id="bootstrap-js" src="https://checkthemenus.com/wp-content/themes/listingpro/assets/lib/bootstrap/js/bootstrap.min.js?ver=7.0.4"></script>
+<script id="Mmenu-js" src="https://checkthemenus.com/wp-content/themes/listingpro/assets/lib/jquerym.menu/js/jquery.mmenu.min.all.js?ver=7.0.4"></script>
+<script id="magnific-popup-js" src="https://checkthemenus.com/wp-content/themes/listingpro/assets/lib/Magnific-Popup-master/jquery.magnific-popup.min.js?ver=7.0.4"></script>
+<script id="select2-js" src="https://checkthemenus.com/wp-content/plugins/cubewp-framework/cube/assets/lib/select2/select2.full.min.js?ver=1.1.31"></script>
+<script id="popup-classie-js" src="https://checkthemenus.com/wp-content/themes/listingpro/assets/lib/popup/js/classie.js?ver=7.0.4"></script>
+<script id="modalEffects-js" src="https://checkthemenus.com/wp-content/themes/listingpro/assets/lib/popup/js/modalEffects.js?ver=7.0.4"></script>
+<script id="2checkout-js" src="https://checkthemenus.com/wp-content/themes/listingpro/assets/js/2co.min.js?ver=7.0.4"></script>
+<script id="bootstrap-moment-js" src="https://checkthemenus.com/wp-content/themes/listingpro/assets/js/moment.js?ver=7.0.4"></script>
+<script id="bootstrap-datetimepicker-js" src="https://checkthemenus.com/wp-content/themes/listingpro/assets/js/bootstrap-datetimepicker.min.js?ver=7.0.4"></script>
+<script id="nicescroll-js" src="https://checkthemenus.com/wp-content/themes/listingpro/assets/js/jquery.nicescroll.min.js?ver=7.0.4"></script>
+<script id="chosen-jquery-js" src="https://checkthemenus.com/wp-content/themes/listingpro/assets/js/chosen.jquery.min.js?ver=7.0.4"></script>
+<script id="jquery-ui-js" src="https://checkthemenus.com/wp-content/themes/listingpro/assets/js/jquery-ui.js?ver=7.0.4"></script>
+<script id="droppin-js" src="https://checkthemenus.com/wp-content/themes/listingpro/assets/js/drop-pin.js?ver=7.0.4"></script>
+<script id="Slick-js" src="https://checkthemenus.com/wp-content/themes/listingpro/assets/lib/slick/slick.min.js?ver=7.0.4"></script>
+<script id="dyn-location-js-js" src="https://checkthemenus.com/wp-content/themes/listingpro/assets/js/jquery.city-autocomplete.js?ver=7.0.4"></script>
+<script id="bootstrapsliderjs-js" src="https://checkthemenus.com/wp-content/themes/listingpro/assets/lib/bootstrap/js/bootstrap-slider.js?ver=7.0.4"></script>
+<script id="lp-icons-colors-js" src="https://checkthemenus.com/wp-content/themes/listingpro/assets/js/lp-iconcolor.js?ver=7.0.4"></script>
+<script id="lp-current-loc-js" src="https://checkthemenus.com/wp-content/themes/listingpro/assets/js/lp-gps.js?ver=7.0.4"></script>
+<script id="Pricing-js" src="https://checkthemenus.com/wp-content/themes/listingpro/assets/js/pricing.js?ver=7.0.4"></script>
+<script id="Main-js" src="https://checkthemenus.com/wp-content/themes/listingpro/assets/js/main.js?ver=7.0.4"></script>
+<script id="version-countdown-js-js" src="https://checkthemenus.com/wp-content/themes/listingpro/assets/lib/countdown/flipclock.min.js?ver=7.0.4"></script>
+<script id="singlepostmap-version2-js" src="https://checkthemenus.com/wp-content/themes/listingpro/assets/js/singlepostmap-new.js?ver=7.0.4"></script>
+<script id="Main-Version2-js" src="https://checkthemenus.com/wp-content/themes/listingpro/assets/js/main-new.js?ver=7.0.4"></script>
+<script id="elementor-webpack-runtime-js" src="https://checkthemenus.com/wp-content/plugins/elementor/assets/js/webpack.runtime.min.js?ver=4.2.2"></script>
+<script id="elementor-frontend-modules-js" src="https://checkthemenus.com/wp-content/plugins/elementor/assets/js/frontend-modules.min.js?ver=4.2.2"></script>
+<script id="jquery-ui-core-js" src="https://checkthemenus.com/wp-includes/js/jquery/ui/core.min.js?ver=1.13.3"></script>
+<script id="elementor-frontend-js-before">
+var elementorFrontendConfig = {"environmentMode":{"edit":false,"wpPreview":false,"isScriptDebug":false},"i18n":{"shareOnFacebook":"Share on Facebook","shareOnX":"Share on X","pinIt":"Pin it","download":"Download","downloadImage":"Download image","fullscreen":"Fullscreen","zoom":"Zoom","share":"Share","playVideo":"Play Video","previous":"Previous","next":"Next","close":"Close","a11yCarouselPrevSlideMessage":"Previous slide","a11yCarouselNextSlideMessage":"Next slide","a11yCarouselFirstSlideMessage":"This is the first slide","a11yCarouselLastSlideMessage":"This is the last slide","a11yCarouselPaginationBulletMessage":"Go to slide"},"is_rtl":false,"breakpoints":{"xs":0,"sm":480,"md":768,"lg":1025,"xl":1440,"xxl":1600},"responsive":{"breakpoints":{"mobile":{"label":"Mobile Portrait","value":767,"default_value":767,"direction":"max","is_enabled":true},"mobile_extra":{"label":"Mobile Landscape","value":880,"default_value":880,"direction":"max","is_enabled":false},"tablet":{"label":"Tablet Portrait","value":1024,"default_value":1024,"direction":"max","is_enabled":true},"tablet_extra":{"label":"Tablet Landscape","value":1200,"default_value":1200,"direction":"max","is_enabled":false},"laptop":{"label":"Laptop","value":1366,"default_value":1366,"direction":"max","is_enabled":false},"widescreen":{"label":"Widescreen","value":2400,"default_value":2400,"direction":"min","is_enabled":false}},"hasCustomBreakpoints":false},"version":"4.2.2","is_static":false,"experimentalFeatures":{"e_font_icon_svg":true,"additional_custom_breakpoints":true,"container":true,"e_panel_promotions":true,"nested-elements":true,"global_classes_should_enforce_capabilities":true,"e_variables":true,"e_opt_in_v4_page":true,"e_components":true,"e_interactions":true,"e_widget_creation":true,"import-export-customization":true},"urls":{"assets":"https:\/\/checkthemenus.com\/wp-content\/plugins\/elementor\/assets\/","ajaxurl":"https:\/\/checkthemenus.com\/wp-admin\/admin-ajax.php","uploadUrl":"https:\/\/checkthemenus.com\/wp-content\/uploads"},"nonces":{"floatingButtonsClickTracking":"9445923377","atomicFormsSendForm":"b38777037b"},"swiperClass":"swiper","settings":{"page":[],"editorPreferences":[]},"kit":{"active_breakpoints":["viewport_mobile","viewport_tablet"],"global_image_lightbox":"yes","lightbox_enable_counter":"yes","lightbox_enable_fullscreen":"yes","lightbox_enable_zoom":"yes","lightbox_enable_share":"yes","lightbox_title_src":"title","lightbox_description_src":"description"},"post":{"id":102,"title":"Home%20-%20Check%20The%20Menus","excerpt":"","featuredImage":false}};
+//# sourceURL=elementor-frontend-js-before
+</script>
+<script id="elementor-frontend-js" src="https://checkthemenus.com/wp-content/plugins/elementor/assets/js/frontend.min.js?ver=4.2.2"></script>
+<script>
+
+    var videoID = '';
+    jQuery(document).ready(function () {
+        videoID =   jQuery('.video-lp').data('videoid');
+    });
+
+    var tag = document.createElement('script');
+
+    tag.src = "https://www.youtube.com/iframe_api";
+    var firstScriptTag = document.getElementsByTagName('script')[0];
+    firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+    var player;
+    function onYouTubeIframeAPIReady() {
+        player = new YT.Player('player', {
+            height: '390',
+            width: '640',
+            videoId: videoID,
+            playerVars: { 'mute': 1, 'showinfo': 0, 'rel': 0, 'loop': 1, 'controls': 0 },
+            events: {
+                'onReady': onPlayerReady,
+                'onStateChange': onPlayerStateChange
+            }
+        });
+    }
+
+    function onPlayerReady(event) {
+        event.target.playVideo();
+    }
+    var done = false;
+    function onPlayerStateChange(event) {
+        if (event.data == YT.PlayerState.PLAYING && !done) {
+            done = true;
+        }
+        if (event.data === YT.PlayerState.ENDED) {
+            player.playVideo();
+        }
+    }
+</script>
+
 </body>
 </html>
